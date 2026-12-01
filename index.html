@@ -9,7 +9,7 @@
     <meta name="theme-color" content="#00008B">
     <meta name="format-detection" content="telephone=no">
     <base target="_top">
-    <title>ดูดวงไพ่มหิทธิเลขฟรี</title>
+    <title>มหิทธิเลข ดูดวงไพ่ ทำนายฝัน</title>
     <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -477,7 +477,7 @@
         }
 
         /* --- EMPTY STATE TEXT (ใช้แสดงข้อความว่างเปล่าในกล่องต่าง ๆ เช่น รายการแพ็กเกจ/คำขอซื้อเครดิต) --- */
-        .review-empty-text {
+        .empty-state-text {
             color: #999;
             font-size: 0.9rem;
             padding: 10px 0;
@@ -505,36 +505,6 @@
             z-index: 101;
         }
         .admin-btn:hover { background: #2a3eb1; }
-
-        /* --- [ปรับปรุง] แถบข้อความ "ซื้อเครดิต > แจ้งชำระ > ติดต่อไลน์" อยู่นอกกรอบพื้นขาว (.input-group) ชิดขวา ใต้กล่องคำถาม
-           ไม่มีพื้นหลัง ใช้ตัวหนังสือสีแดง ขนาดเท่าปุ่ม "ซื้อเครดิต" (เอา letter-spacing/nowrap/ellipsis ออก เพราะทำให้วรรณยุกต์โทของคำว่า "ซื้อ" หายไป) --- */
-        .header-contact-banner {
-            width: 100%;
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            gap: 5px;
-            margin-top: 8px;
-            font-family: 'Sarabun', sans-serif;
-        }
-        .header-contact-banner .header-contact-text {
-            font-size: 0.78rem;
-            font-weight: bold;
-            color: #d90000;
-            text-align: right;
-        }
-        .header-contact-banner .header-line-link {
-            flex-shrink: 0;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 16px;
-            height: 16px;
-            background: #06C755;
-            border-radius: 50%;
-            color: #fff;
-            text-decoration: none;
-        }
 
         /* --- [เพิ่มใหม่] กล่อง "☕️ สนับสนุนพวกเรา" แสดง 2 จุด คือใต้สถิติในหน้ากรอกคำถาม และในหน้าคำทำนาย (เหนือปุ่มปิด) --- */
         .support-us-box {
@@ -579,16 +549,6 @@
            ใช้ 2 class ซ้อนกันเพื่อให้ชนะกฎ .copy-account-btn ที่อยู่ท้ายไฟล์ CSS โดยไม่กระทบปุ่มคัดลอกในหน้าชำระเงิน */
         .copy-account-btn.support-us-copy-btn {
             font-size: 0.8rem;
-        }
-        .support-us-qr {
-            margin-bottom: 10px;
-        }
-        .support-us-qr-img {
-            width: 160px;
-            max-width: 60%;
-            border-radius: 10px;
-            border: 1px solid #eee;
-            background: #fff;
         }
         .support-us-qr-btn {
             display: inline-block;
@@ -904,14 +864,117 @@
             padding-bottom: 4px;
         }
 
+        /* =====================================================================
+           [เพิ่มใหม่] หน้าแรก (เลือกดูดวงไพ่ / ทำนายฝัน) และหน้าทำนายฝัน
+           ใช้สไตล์ปุ่ม/กล่อง/แชทเดิมของระบบร่วมกัน เพิ่มเฉพาะส่วนที่จำเป็น
+           ===================================================================== */
+        .home-intro {
+            color: #555;
+            font-size: 1rem;
+            line-height: 1.7;
+            margin: 0 0 6px 0;
+        }
+        #home-section .menu-btn {
+            font-family: 'Sarabun', sans-serif;
+            line-height: 1.5;
+        }
+        .btn-dream {
+            background: linear-gradient(135deg, #3a1c71, #6a3fb5);
+            color: white;
+            border: 2px solid white;
+        }
+        .menu-btn-sub {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: normal;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+        .dream-textarea { height: 150px; }
+        #dream-chat-messages {
+            max-height: 340px;
+            min-height: 60px;
+            overflow-y: auto;
+            margin-bottom: 10px;
+            padding: 4px 0;
+        }
+        #dream-chat-messages:empty {
+            display: none;
+            margin: 0;
+        }
+        .dream-lucky-box {
+            margin-top: 14px;
+            padding: 12px;
+            background: #fff;
+            border: 1px dashed var(--accent-color);
+            border-radius: 12px;
+            text-align: center;
+        }
+        .lucky-title {
+            font-weight: bold;
+            font-size: 1.05rem;
+            color: #5a4300;
+            margin-bottom: 10px;
+        }
+        .lucky-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+        .lucky-label {
+            font-size: 0.9rem;
+            color: #555;
+            min-width: 70px;
+        }
+        .lucky-nums {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .lucky-num {
+            display: inline-block;
+            min-width: 52px;
+            padding: 6px 14px;
+            background: linear-gradient(135deg, #FFD700, #FDB931);
+            color: #3b2d00;
+            font-weight: bold;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        .lucky-footer {
+            margin-top: 12px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: #5a4300;
+        }
+
     </style>
 </head>
 <body>
 
     <header>
         <button id="adminBtn" class="admin-btn" onclick="openAdminLogin()">Admin</button>
-        <h1>🔮 ดูดวงไพ่มหิทธิเลขฟรี</h1>
+        <h1 id="headerTitle">🔮 มหิทธิดวง ดูดวงฟรี</h1>
     </header>
+
+    <!-- [เพิ่มใหม่] หน้าแรก: ปุ่มทางเข้า ดูดวงไพ่มหิทธิเลข / ทำนายฝัน -->
+    <div id="home-section" class="container-box">
+        <p class="home-intro">ยินดีต้อนรับครับ 🙏 เลือกบริการที่ต้องการได้เลย</p>
+        <button type="button" class="menu-btn btn-ai" onclick="openCardReading()">
+            🎴 ดูดวงไพ่มหิทธิเลข
+            <span class="menu-btn-sub">จับไพ่ 3 ใบ ตอบคำถามที่คาใจ</span>
+        </button>
+        <button type="button" class="menu-btn btn-dream" onclick="openDreamReading()">
+            🌙 ทำนายฝัน
+            <span class="menu-btn-sub">เล่าความฝัน รับคำทำนายและเลขนำโชค</span>
+        </button>
+    </div>
 
     <div id="ai-input-section" class="container-box hidden-element">
         <div class="input-group">
@@ -919,7 +982,7 @@
             <textarea id="userQuestion" placeholder="พิมพ์คำถามโดยละเอียดของท่านที่นี่..." readonly onfocus="handleQuestionFocusWhileLocked_(event)"></textarea>
             <button class="btn btn-gold" onclick="startAiProcess()" disabled>⏳ กำลังเตรียมกองไพ่...</button>
             <br><br>
-            <button class="btn" style="font-size:0.9rem; background:#ccc; color:#333;" onclick="resetGame()">⬅️ ย้อนกลับ</button>
+            <button class="btn" style="font-size:0.9rem; background:#ccc; color:#333;" onclick="goHome()">⬅️ ย้อนกลับ</button>
             <div id="creditBalanceText" class="credit-balance-text hidden-element"></div>
         </div>
 
@@ -942,10 +1005,39 @@
         </div>
     </div>
 
+    <!-- ===================== [เพิ่มใหม่] หน้ากรอกความฝัน (ทำนายฝัน) ===================== -->
+    <div id="dream-input-section" class="container-box hidden-element">
+        <div class="input-group">
+            <label for="userDream" style="font-weight:bold;">🌙 เล่าความฝันของท่าน:</label>
+            <textarea id="userDream" class="dream-textarea" maxlength="3000" placeholder="เล่าเรื่องราวความฝันของท่านโดยละเอียดที่นี่ เช่น ฝันเห็นอะไร อยู่ที่ไหน เกิดอะไรขึ้น และรู้สึกอย่างไร..."></textarea>
+            <button class="btn btn-gold" onclick="startDreamReading()">🌙 ทำนายฝัน</button>
+            <br><br>
+            <button class="btn" style="font-size:0.9rem; background:#ccc; color:#333;" onclick="goHome()">⬅️ ย้อนกลับ</button>
+            <div id="dreamCreditBalanceText" class="credit-balance-text hidden-element"></div>
+        </div>
+
+        <div id="dreamStatsText" class="reading-stats-text">📊 กำลังโหลดข้อมูลสถิติ...</div>
+
+        <div id="dreamQuestionSupportUsBox" class="support-us-box">
+            <div class="support-us-title">☕️ สนับสนุนค่ากาแฟและให้กำลังใจพ่อหมอ</div>
+            <div class="support-us-text">
+            </div>
+            <div class="support-us-bank">
+                <div class="support-us-bank-line">ธนาคารไทยพาณิชย์ เลขที่บัญชี <b>4092444133</b></div>
+                <div class="support-us-bank-line">ชื่อบัญชี นัฐพงษ์ วิละขันคำ</div>
+                <button type="button" class="copy-account-btn support-us-copy-btn" onclick="copySupportAccountNumber('supportCopyFeedback3')">📋 คัดลอกเลขบัญชี</button>
+                <br>
+                <a href="https://lh3.googleusercontent.com/d/1YE4wkKoX15pf_R7D_ZFpWdVgf0pr7Nr9" download="qr-code-สนับสนุนกาแฟ.jpg" target="_blank" rel="noopener" class="btn support-us-qr-btn">⬇️ โหลด QR. PromptPay (พร้อมเพย์)</a>
+                <div id="supportCopyFeedback3" class="copy-prompt-feedback hidden-element">✅ คัดลอกเลขบัญชีแล้ว</div>
+            </div>
+            <div class="support-us-thanks">
+                  ขอบคุณสำหรับทุกกำลังใจครับ ❤️</div>
+        </div>
+    </div>
+
     <div id="game-area" class="hidden-element">
         <div id="controls">
             <div id="instruction"></div>
-            <button id="reset-btn" class="btn btn-gold hidden-element" onclick="resetGame()">🔄 เริ่มใหม่</button>
         </div>
 
         <div id="table-area"></div>
@@ -1011,6 +1103,58 @@
 
             <div style="margin-top: 20px; border-top: 1px solid #eee; padding-top: 10px;">
                 <button class="btn" onclick="resetGame()">ปิด / เริ่มใหม่</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== [เพิ่มใหม่] ป็อปอัปคำทำนายฝัน ===================== -->
+    <div id="dreamResultModal" class="modal">
+        <div class="modal-content">
+            <h2>🌙 คำทำนายฝัน</h2>
+
+            <div class="action-area">
+                <div id="dream-loading" class="hint-text hidden-element" style="color:#00008B; background:#f0f4ff; text-align:center;">
+                    ⏳ กำลังทำนาย กรุณารอสักครู่...
+                </div>
+                <div id="dream-error" class="hint-text hidden-element"></div>
+                <button type="button" id="dream-retry-btn" class="btn btn-green hidden-element" onclick="requestDreamReading()">🔄 ลองทำนายอีกครั้ง</button>
+
+                <div id="dream-reading-box" class="reading-chat-box hidden-element">
+                    <div id="dream-reading-text-container">
+                        <div id="dream-result" class="reading-text"></div>
+                        <div id="dream-lucky" class="dream-lucky-box hidden-element"></div>
+                    </div>
+                    <div id="dream-toggle-reading-text" class="toggle-reading-link hidden-element" onclick="toggleDreamReadingText()">📜 ...คำทำนายทั้งหมด</div>
+                </div>
+
+                <div id="dream-chat-box-container" class="chat-box-container hidden-element">
+                    <div id="dream-chat-messages"></div>
+                    <div class="chat-input-row">
+                        <textarea id="dreamChatInput" rows="1" placeholder="ถามต่อเรื่องความฝันเดิม..." oninput="autoGrowChatInput(this)"></textarea>
+                        <button class="btn btn-blue chat-send-btn" onclick="sendDreamChatMessage()" aria-label="ส่ง" title="ส่ง">➤</button>
+                    </div>
+                    <div id="dreamChatRetryHint" class="chat-retry-hint hidden-element">กดส่งอีกครั้ง ลูกดวงจะได้ไม่ต้องพิมพ์ซ้ำ</div>
+                </div>
+            </div>
+
+            <div id="dreamResultSupportUsBox" class="support-us-box hidden-element">
+                <div class="support-us-title">☕️ สนับสนุนค่ากาแฟและให้กำลังใจพ่อหมอ</div>
+                <div class="support-us-text">
+                </div>
+                <div class="support-us-bank">
+                    <div class="support-us-bank-line">ธนาคารไทยพาณิชย์ เลขที่บัญชี <b>4092444133</b></div>
+                    <div class="support-us-bank-line">ชื่อบัญชี นัฐพงษ์ วิละขันคำ</div>
+                    <button type="button" class="copy-account-btn support-us-copy-btn" onclick="copySupportAccountNumber('supportCopyFeedback4')">📋 คัดลอกเลขบัญชี</button>
+                    <br>
+                    <a href="https://lh3.googleusercontent.com/d/1YE4wkKoX15pf_R7D_ZFpWdVgf0pr7Nr9" download="qr-code-สนับสนุนกาแฟ.jpg" target="_blank" rel="noopener" class="btn support-us-qr-btn">⬇️ โหลด QR. PromptPay (พร้อมเพย์)</a>
+                    <div id="supportCopyFeedback4" class="copy-prompt-feedback hidden-element">✅ คัดลอกเลขบัญชีแล้ว</div>
+                </div>
+                <div class="support-us-thanks">
+                  ขอบคุณสำหรับทุกกำลังใจครับ ❤️</div>
+            </div>
+
+            <div style="margin-top: 20px; border-top: 1px solid #eee; padding-top: 10px;">
+                <button class="btn" onclick="closeDreamResult()">ปิด / เริ่มใหม่</button>
             </div>
         </div>
     </div>
@@ -1272,6 +1416,7 @@
         let selectedIndices = [];
         let isGameActive = false;
         let currentMode = ''; // 'ai'
+        let currentView_ = 'home'; // 'home' | 'card' | 'dream' (หน้าที่กำลังแสดงอยู่)
         let userQuestionText = '';
         const TOTAL_CARDS = 55;
         const SELECT_COUNT_AI = 3;
@@ -1334,15 +1479,11 @@
         }
 
         window.onload = function() {
-            // [ปรับปรุง] เอาหน้าเลือกรูปแบบการพยากรณ์ออกแล้ว เริ่มต้นที่หน้ากรอกคำถามโดยตรงทันที
-            selectMode('ai');
+            // [ปรับปรุง] เริ่มต้นที่หน้าแรก (ปุ่มเลือก ดูดวงไพ่มหิทธิเลข / ทำนายฝัน)
+            showHome_();
 
-            // [ปรับปรุง] เดิมปล่อยให้พิมพ์คำถามได้ทันทีระหว่างที่กองไพ่ยังโหลดอยู่เบื้องหลัง ทำให้บางครั้งกดปุ่ม
-            // "สับไพ่เสี่ยงทาย" ไปแล้ว ต้องรอโหลดกองไพ่ซ้ำอีกรอบกว่าจะสับไพ่ได้จริง (เห็นปุ่มค้างที่ "กำลังเตรียมกองไพ่...")
-            // เปลี่ยนใหม่ให้ล็อกกล่องคำถาม/ปุ่มสับไพ่ไว้ก่อนจนกว่าจะเตรียมกองไพ่เสร็จ พร้อมแจ้งเตือนด้วยป็อปอัปทั้งสองจังหวะ
-            // เพื่อให้พอกองไพ่พร้อม (ซึ่งมักจะเสร็จตั้งแต่ระหว่างที่ลูกดวงกำลังพิมพ์คำถามอยู่แล้ว) พิมพ์คำถามเสร็จ
-            // ก็สามารถกดสับไพ่ได้ทันทีโดยไม่ต้องรอซ้ำอีกครั้ง
-            lockQuestionInputUntilDeckReady_();
+            // เตรียมกองไพ่ไว้เงียบ ๆ เบื้องหลังตั้งแต่เปิดเว็บ เพื่อให้พอลูกดวงกดเข้าหน้าดูดวงไพ่ ก็พร้อมใช้งานเร็วที่สุด
+            ensureDeckLoading_();
         };
 
         /**
@@ -1392,13 +1533,30 @@
         }
 
         /**
-         * [เพิ่มใหม่] ล็อกกล่องคำถาม + ปุ่มสับไพ่ไว้ตั้งแต่เปิดหน้าเว็บ จนกว่าจะเตรียมกองไพ่ (allCardUrls) เสร็จ
-         * เพื่อให้พอกองไพ่พร้อม (ซึ่งมักจะเสร็จตั้งแต่ระหว่างที่ลูกดวงกำลังพิมพ์คำถามอยู่แล้ว) พิมพ์คำถามเสร็จ
-         * ก็สามารถกดสับไพ่ได้ทันที ไม่ต้องมารอโหลดกองไพ่ซ้ำอีกครั้งตอนกดปุ่ม
+         * [เพิ่มใหม่] โหลดกองไพ่ (ถ้ายังไม่มี) โดยไม่ซ้อนคำขอ: ถ้ากำลังโหลดอยู่แล้วจะใช้การโหลดเดิมต่อ
          */
-        function lockQuestionInputUntilDeckReady_() {
+        let deckLoadPromise = null;
+        function ensureDeckLoading_() {
+            if (allCardUrls.length > 0) return Promise.resolve();
+            if (!deckLoadPromise) {
+                deckLoadPromise = loadCardDeck().then(function () { deckLoadPromise = null; });
+            }
+            return deckLoadPromise;
+        }
+
+        /**
+         * [ปรับปรุง] เตรียมหน้ากรอกคำถามของดูดวงไพ่ตอนลูกดวงกดเข้ามา:
+         * - ถ้ากองไพ่พร้อมแล้ว (โหลดเบื้องหลังเสร็จตั้งแต่อยู่หน้าแรก) ปลดล็อกกล่องคำถามให้พิมพ์ได้ทันที
+         * - ถ้ายังไม่พร้อม ล็อกกล่องคำถาม + ปุ่มสับไพ่ไว้ก่อน แล้วแจ้งด้วยป็อปอัปเมื่อกองไพ่พร้อม (เหมือนเดิม)
+         */
+        function prepareCardQuestionPage_() {
+            if (allCardUrls.length > 0) {
+                setQuestionInputLocked_(false);
+                return;
+            }
             setQuestionInputLocked_(true);
-            loadCardDeck().then(function () {
+            ensureDeckLoading_().then(function () {
+                if (currentView_ !== 'card') return; // ลูกดวงย้อนกลับไปหน้าอื่นแล้ว ไม่ต้องแจ้งเตือน
                 setQuestionInputLocked_(false);
                 if (allCardUrls.length > 0) {
                     showDeckReadyModal_();
@@ -1458,7 +1616,7 @@
         }
 
         /**
-         * รหัสประจำตัวลูกดวง เก็บไว้ที่เบราว์เซอร์ (localStorage) เพื่อใช้ผูกกับสถิติ/รีวิว
+         * รหัสประจำตัวลูกดวง เก็บไว้ที่เบราว์เซอร์ (localStorage) เพื่อใช้ผูกกับสถิติ/โควต้า
          */
         function getUserId() {
             let uid = localStorage.getItem('mahitthalek_uid');
@@ -1503,6 +1661,44 @@
             } else {
                 adminBtn.classList.add('hidden-element');
             }
+        }
+
+        // [เพิ่มใหม่] ชื่อหัวเว็บตามหน้าที่แสดงอยู่ (หน้าดูดวงไพ่ใช้ชื่อเดิม)
+        const HEADER_TITLES_ = {
+            home: '🔮 มหิทธิเลข ดูดวงฟรี',
+            card: '🔮 ดูดวงไพ่มหิทธิเลขฟรี',
+            dream: '🌙 ทำนายฝันฟรี'
+        };
+        function setHeaderTitle_(view) {
+            const el = document.getElementById('headerTitle');
+            if (el) el.innerText = HEADER_TITLES_[view] || HEADER_TITLES_.home;
+        }
+
+        // [เพิ่มใหม่] แสดงหน้าแรก (ซ่อนทุกหน้าอื่น และซ่อนปุ่ม Admin)
+        function showHome_() {
+            currentView_ = 'home';
+            document.getElementById('home-section').classList.remove('hidden-element');
+            document.getElementById('ai-input-section').classList.add('hidden-element');
+            document.getElementById('game-area').classList.add('hidden-element');
+            document.getElementById('dream-input-section').classList.add('hidden-element');
+            setHeaderMode_('none');
+            setHeaderTitle_('home');
+        }
+
+        // [เพิ่มใหม่] ปุ่ม "ย้อนกลับ" ที่หน้ากรอกคำถาม/กรอกความฝัน: ล้างสถานะแล้วกลับหน้าแรก
+        function goHome() {
+            resetCardState_();
+            resetDreamState_(true);
+            showHome_();
+        }
+
+        // [เพิ่มใหม่] ปุ่ม "ดูดวงไพ่มหิทธิเลข" ที่หน้าแรก
+        function openCardReading() {
+            currentView_ = 'card';
+            document.getElementById('home-section').classList.add('hidden-element');
+            setHeaderTitle_('card');
+            prepareCardQuestionPage_();
+            selectMode('ai');
         }
 
         function selectMode(mode) {
@@ -2153,23 +2349,26 @@
          */
         function loadCreditBalanceText(retriesLeft) {
             const uid = getUserId();
-            const el = document.getElementById('creditBalanceText');
+            // [ปรับปรุง] แสดงยอดเครดิตที่ทั้งหน้ากรอกคำถามของดูดวงไพ่ และหน้ากรอกความฝัน (ใช้เครดิตก้อนเดียวกัน)
+            const setText = function(text) {
+                ['creditBalanceText', 'dreamCreditBalanceText'].forEach(function(id) {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        el.innerText = text;
+                        el.classList.remove('hidden-element');
+                    }
+                });
+            };
             if (typeof retriesLeft !== 'number') {
                 retriesLeft = 2; // ลองรวมทั้งหมด 3 ครั้ง
-                if (el) {
-                    el.innerText = '💰 กำลังโหลดข้อมูลเครดิต...';
-                    el.classList.remove('hidden-element');
-                }
+                setText('💰 กำลังโหลดข้อมูลเครดิต...');
             }
             callApi('getUserCreditStatus', [uid], 8000)
                 .then(function(res) {
                     // [ปรับปรุง] แสดง "เครดิตเดือนนี้คงเหลือ" แบบรวมทั้งหมด (เครดิตที่ซื้อไว้ + โควต้าฟรีของเดือนนี้ที่ยังเหลือ)
                     // ไม่ใช่แค่เครดิตที่ซื้อไว้อย่างเดียวเหมือนเดิม
                     const totalBalance = (res && typeof res.totalCreditBalance === 'number') ? res.totalCreditBalance : 0;
-                    if (el) {
-                        el.innerText = '💰 เครดิตเดือนนี้คงเหลือ ' + totalBalance + ' ครั้ง';
-                        el.classList.remove('hidden-element');
-                    }
+                    setText('💰 เครดิตเดือนนี้คงเหลือ ' + totalBalance + ' ครั้ง');
                     if (res && res.phone) creditContactPhone = res.phone;
                     if (res && res.email) creditContactEmail = res.email;
                 })
@@ -2178,10 +2377,7 @@
                         setTimeout(function () { loadCreditBalanceText(retriesLeft - 1); }, 400);
                         return;
                     }
-                    if (el) {
-                        el.innerText = '💰 ไม่สามารถโหลดข้อมูลเครดิตได้ในขณะนี้ ลองรีเฟรชหน้าเว็บอีกครั้ง';
-                        el.classList.remove('hidden-element');
-                    }
+                    setText('💰 ไม่สามารถโหลดข้อมูลเครดิตได้ในขณะนี้ ลองรีเฟรชหน้าเว็บอีกครั้ง');
                 });
         }
 
@@ -2249,7 +2445,7 @@
                 .then(function(packages) {
                     container.innerHTML = '';
                     if (!packages || packages.length === 0) {
-                        container.innerHTML = '<div class="review-empty-text">ขณะนี้ยังไม่มีแพ็กเกจเปิดขาย กรุณาติดต่อแอดมิน</div>';
+                        container.innerHTML = '<div class="empty-state-text">ขณะนี้ยังไม่มีแพ็กเกจเปิดขาย กรุณาติดต่อแอดมิน</div>';
                         return;
                     }
                     packages.forEach(function(pkg) {
@@ -2271,7 +2467,7 @@
                     });
                 })
                 .catch(function(err) {
-                    container.innerHTML = '<div class="review-empty-text">⚠️ โหลดแพ็กเกจไม่สำเร็จ: ' + err.message + '</div>';
+                    container.innerHTML = '<div class="empty-state-text">⚠️ โหลดแพ็กเกจไม่สำเร็จ: ' + err.message + '</div>';
                 });
         }
 
@@ -2298,7 +2494,8 @@
         function copySupportAccountNumber(feedbackElId) {
             copyPredictionPromptToEl(document.getElementById(feedbackElId), PAYMENT_ACCOUNT_NUMBER_DISPLAY);
             // [เพิ่มใหม่] บันทึกลงชีท "บันทึกสนับสนุน" ว่า ID นี้กดคัดลอกเลขบัญชี (feedbackElId ใช้บอกตำแหน่งที่กด)
-            logSupportAction_('copy_account', feedbackElId === 'supportCopyFeedback2' ? 'result' : 'question');
+            const placeMap = { supportCopyFeedback1: 'question', supportCopyFeedback2: 'result', supportCopyFeedback3: 'dream_question', supportCopyFeedback4: 'dream_result' };
+            logSupportAction_('copy_account', placeMap[feedbackElId] || 'question');
         }
 
         // =============================================================================================
@@ -2330,9 +2527,13 @@
             } catch (e) { /* เงียบไว้ ไม่กระทบการใช้งาน */ }
         }
 
-        // บอกว่ากล่องสนับสนุนที่ element นี้อยู่ คือกล่องในหน้าไหน (กล่องในหน้าคำทำนายมี id = resultSupportUsBox)
+        // บอกว่ากล่องสนับสนุนที่ element นี้อยู่ คือกล่องในหน้าไหน (กล่องในหน้าคำทำนายไพ่มี id = resultSupportUsBox, หน้ากรอกความฝัน = dreamQuestionSupportUsBox, หน้าคำทำนายฝัน = dreamResultSupportUsBox)
         function getSupportPlaceOf_(el) {
-            return (el && el.closest && el.closest('#resultSupportUsBox')) ? 'result' : 'question';
+            if (!el || !el.closest) return 'question';
+            if (el.closest('#resultSupportUsBox')) return 'result';
+            if (el.closest('#dreamResultSupportUsBox')) return 'dream_result';
+            if (el.closest('#dreamQuestionSupportUsBox')) return 'dream_question';
+            return 'question';
         }
 
         function initSupportLogTracking_() {
@@ -2840,7 +3041,7 @@
             container.innerHTML = '';
 
             if (!requests || requests.length === 0) {
-                container.innerHTML = '<div class="review-empty-text">ไม่พบคำขอซื้อเครดิต</div>';
+                container.innerHTML = '<div class="empty-state-text">ไม่พบคำขอซื้อเครดิต</div>';
                 return;
             }
 
@@ -2950,7 +3151,7 @@
             container.innerHTML = '';
 
             if (!customers || customers.length === 0) {
-                container.innerHTML = '<div class="review-empty-text">ยังไม่มีลูกดวงที่มีข้อมูลเครดิต</div>';
+                container.innerHTML = '<div class="empty-state-text">ยังไม่มีลูกดวงที่มีข้อมูลเครดิต</div>';
                 return;
             }
 
@@ -3096,7 +3297,7 @@
             container.innerHTML = '';
 
             if (!users || users.length === 0) {
-                container.innerHTML = '<div class="review-empty-text">' +
+                container.innerHTML = '<div class="empty-state-text">' +
                     (isSearchResult ? 'ไม่พบไอดีที่ค้นหา' : 'ยังไม่มีลูกดวงในระบบ') +
                     '</div>';
                 return;
@@ -3243,7 +3444,314 @@
             copyPredictionPromptToEl(document.getElementById('blockedCopyPromptFeedback'), buildCopyPromptText());
         }
 
+        // ===================== [เพิ่มใหม่] ระบบ "ทำนายฝัน" =====================
+        // ใช้รหัสลูกดวง (getUserId) โควต้า/เครดิต กล่องสนับสนุน และปุ่มแอดมิน ร่วมกับดูดวงไพ่ทั้งหมด
+        // คำทำนายฝันแสดงเป็นป็อปอัปเหมือนผลไพ่ (dreamResultModal) พร้อมกล่องแชทต่อที่ถามได้เฉพาะเรื่องความฝันเดิม
+        let dreamTextValue = '';
+        let dreamReadingId = null;
+        let dreamLastAnswerText = '';
+        let dreamChatHistory = []; // [{role:'user'|'model', text:'...'}]
+        let dreamChatEnded = false;
+        let dreamRequestSeq = 0; // กันผลลัพธ์ของคำขอเก่า (ที่ปิดป็อปอัปไปแล้ว) มาเขียนทับหน้าจอ
+
+        /**
+         * โหลดจำนวนคำทำนายฝันที่เคยออกไปแล้วทั้งหมด มาแสดงใต้กรอบกรอกความฝัน (เหมือนสถิติของดูดวงไพ่)
+         */
+        function loadDreamStats(retriesLeft) {
+            const textEl = document.getElementById('dreamStatsText');
+            if (typeof retriesLeft !== 'number') {
+                retriesLeft = 2; // ลองรวมทั้งหมด 3 ครั้ง
+                if (textEl) textEl.innerText = '📊 กำลังโหลดข้อมูลสถิติ...';
+            }
+            callApi('getDreamReadingCount', [], 8000)
+                .then(function(count) {
+                    const n = (typeof count === 'number') ? count : 0;
+                    if (textEl) textEl.innerText = '🌙 ทำนายฝันแล้ว ' + n + ' ครั้ง';
+                })
+                .catch(function() {
+                    if (retriesLeft > 0) {
+                        setTimeout(function () { loadDreamStats(retriesLeft - 1); }, 400);
+                        return;
+                    }
+                    if (textEl) textEl.innerText = '🌙 ทำนายฝันแล้วหลายครั้ง';
+                });
+        }
+
+        // เปิดหน้ากรอกความฝัน (กดปุ่ม "ทำนายฝัน" ที่หน้าแรก)
+        function openDreamReading() {
+            currentView_ = 'dream';
+            document.getElementById('home-section').classList.add('hidden-element');
+            document.getElementById('dream-input-section').classList.remove('hidden-element');
+            setHeaderTitle_('dream');
+            setHeaderMode_('question'); // หน้ากรอกความฝัน -> แสดงปุ่ม Admin เหมือนหน้ากรอกคำถามของไพ่
+            loadDreamStats();
+            loadCreditBalanceText();
+            document.getElementById('userDream').focus();
+        }
+
+        // ล้างหน้าจอผลคำทำนายฝันในป็อปอัปให้กลับเป็นสถานะว่าง
+        function resetDreamResultView_() {
+            document.getElementById('dream-loading').classList.add('hidden-element');
+            document.getElementById('dream-error').classList.add('hidden-element');
+            document.getElementById('dream-retry-btn').classList.add('hidden-element');
+            document.getElementById('dream-reading-box').classList.add('hidden-element');
+            document.getElementById('dream-reading-text-container').classList.remove('hidden-element');
+            document.getElementById('dream-result').innerHTML = '';
+            const luckyEl = document.getElementById('dream-lucky');
+            luckyEl.innerHTML = '';
+            luckyEl.classList.add('hidden-element');
+            const toggleLink = document.getElementById('dream-toggle-reading-text');
+            toggleLink.classList.add('hidden-element');
+            toggleLink.innerText = '📜 ...คำทำนายทั้งหมด';
+            document.getElementById('dream-chat-box-container').classList.add('hidden-element');
+            document.getElementById('dream-chat-messages').innerHTML = '';
+            const chatInputEl = document.getElementById('dreamChatInput');
+            chatInputEl.value = '';
+            chatInputEl.disabled = false;
+            chatInputEl.style.height = '42px';
+            chatInputEl.style.overflowY = 'hidden';
+            document.getElementById('dreamChatRetryHint').classList.add('hidden-element');
+            document.getElementById('dreamResultSupportUsBox').classList.add('hidden-element');
+        }
+
+        // ล้างสถานะทั้งหมดของการทำนายฝัน (clearText = true จะล้างข้อความความฝันในกล่องกรอกด้วย)
+        function resetDreamState_(clearText) {
+            dreamRequestSeq++;
+            dreamReadingId = null;
+            dreamLastAnswerText = '';
+            dreamChatHistory = [];
+            dreamChatEnded = false;
+            if (clearText) {
+                dreamTextValue = '';
+                document.getElementById('userDream').value = '';
+            }
+            document.getElementById('dreamResultModal').style.display = 'none';
+            resetDreamResultView_();
+        }
+
+        // ปุ่ม "ทำนายฝัน" ที่หน้ากรอกความฝัน
+        function startDreamReading() {
+            const q = document.getElementById('userDream').value.trim();
+            if (!q) {
+                alert('กรุณาเล่าเรื่องราวความฝันก่อนกดทำนายฝันครับ');
+                return;
+            }
+            dreamTextValue = q;
+            dreamReadingId = null;
+            dreamLastAnswerText = '';
+            dreamChatHistory = [];
+            dreamChatEnded = false;
+            resetDreamResultView_();
+            document.getElementById('dreamResultModal').style.display = 'flex';
+            requestDreamReading();
+        }
+
+        function showDreamError_(msg, canRetry) {
+            const errorBox = document.getElementById('dream-error');
+            errorBox.innerText = msg;
+            errorBox.classList.remove('hidden-element');
+            document.getElementById('dream-retry-btn').classList.toggle('hidden-element', !canRetry);
+        }
+
+        // ขอคำทำนายฝันจากเซิร์ฟเวอร์ (ใช้ซ้ำได้ทั้งตอนกดทำนายครั้งแรก และตอนกด "ลองทำนายอีกครั้ง" หลังเกิดข้อผิดพลาด)
+        function requestDreamReading() {
+            const seq = ++dreamRequestSeq;
+            const loading = document.getElementById('dream-loading');
+
+            document.getElementById('dream-error').classList.add('hidden-element');
+            document.getElementById('dream-retry-btn').classList.add('hidden-element');
+            document.getElementById('dream-reading-box').classList.add('hidden-element');
+            loading.classList.remove('hidden-element');
+
+            callApi('getDreamReading', [dreamTextValue, getUserId()])
+                .then(function(response) {
+                    if (seq !== dreamRequestSeq) return; // ปิดป็อปอัปไปแล้ว ไม่ต้องแสดงผล
+                    loading.classList.add('hidden-element');
+
+                    if (response && response.success && response.refused) {
+                        // ข้อความที่ส่งมาไม่ใช่การเล่าความฝัน (ไม่หักโควต้า) แสดงคำชี้แจงจากพ่อหมอ ให้ปิดแล้วแก้ข้อความได้
+                        document.getElementById('dream-result').innerHTML = formatAiText(response.text);
+                        document.getElementById('dream-reading-box').classList.remove('hidden-element');
+                    } else if (response && response.success) {
+                        renderDreamReading_(response);
+                    } else if (response && response.blocked) {
+                        const days = (response.daysRemaining && response.daysRemaining > 0) ? response.daysRemaining : 0;
+                        showDreamError_('🚫 ขออภัยอย่างสูง คุณลูกดวงถูกระงับการออกคำทำนายเป็นเวลา ' + days + ' วัน', false);
+                    } else {
+                        showDreamError_('⚠️ ' + (response && response.error ? response.error : 'เกิดข้อผิดพลาดไม่ทราบสาเหตุ'), true);
+                    }
+                })
+                .catch(function(err) {
+                    if (seq !== dreamRequestSeq) return;
+                    loading.classList.add('hidden-element');
+                    showDreamError_('⚠️ เกิดข้อผิดพลาด: ' + err.message, true);
+                });
+        }
+
+        // สร้างกล่องเลขนำโชค (เลข 3 ตัว 1 เบอร์ + เลข 2 ตัว 3 เบอร์) พร้อมข้อความท้ายกล่อง
+        function buildDreamLuckyHtml_(lucky) {
+            let twoHtml = '';
+            (lucky.two || []).forEach(function(n) {
+                twoHtml += '<span class="lucky-num">' + escapeHtml(n) + '</span>';
+            });
+            return '<div class="lucky-title">🍀 ตัวเลขนำโชค</div>' +
+                '<div class="lucky-row"><span class="lucky-label">เลข 3 ตัว</span><span class="lucky-nums"><span class="lucky-num">' + escapeHtml(lucky.three) + '</span></span></div>' +
+                '<div class="lucky-row"><span class="lucky-label">เลข 2 ตัว</span><span class="lucky-nums">' + twoHtml + '</span></div>' +
+                '<div class="lucky-footer">หากโชคดีมีลาภแล้วก็อย่าลืมพ่อหมอนะครับ 🙏</div>';
+        }
+
+        // แสดงคำทำนายฝัน + เลขนำโชค + เปิดกล่องแชทต่อ + กล่องสนับสนุน
+        function renderDreamReading_(response) {
+            document.getElementById('dream-result').innerHTML = formatAiText(response.body || response.text);
+
+            const luckyEl = document.getElementById('dream-lucky');
+            if (response.lucky && response.lucky.three && response.lucky.two && response.lucky.two.length) {
+                luckyEl.innerHTML = buildDreamLuckyHtml_(response.lucky);
+                luckyEl.classList.remove('hidden-element');
+            } else {
+                luckyEl.innerHTML = '';
+                luckyEl.classList.add('hidden-element');
+            }
+
+            document.getElementById('dream-reading-box').classList.remove('hidden-element');
+            document.getElementById('dream-reading-text-container').classList.remove('hidden-element');
+            const toggleLink = document.getElementById('dream-toggle-reading-text');
+            toggleLink.classList.add('hidden-element');
+            toggleLink.innerText = '📜 ...คำทำนายทั้งหมด';
+            document.getElementById('dream-chat-box-container').classList.remove('hidden-element');
+
+            dreamLastAnswerText = response.text;
+            dreamReadingId = response.readingId;
+            dreamChatHistory = [];
+            dreamChatEnded = false;
+
+            document.getElementById('dream-chat-messages').innerHTML = '';
+            const chatInputEl = document.getElementById('dreamChatInput');
+            chatInputEl.value = '';
+            chatInputEl.disabled = false;
+            chatInputEl.style.height = '42px';
+            chatInputEl.style.overflowY = 'hidden';
+
+            loadCreditBalanceText(); // รีเฟรชยอดเครดิตคงเหลือ เผื่อทำนายครั้งนี้หักจากเครดิตที่ซื้อไว้
+
+            // กล่อง "สนับสนุนค่ากาแฟ" แสดงหลังได้รับคำทำนายแล้วเท่านั้น (เหมือนหน้าคำทำนายของไพ่)
+            document.getElementById('dreamResultSupportUsBox').classList.remove('hidden-element');
+        }
+
+        // เปิด/ปิดการแสดงคำทำนายฝันทั้งหมด (ใช้เมื่อคำทำนายถูกซ่อนอัตโนมัติหลังส่งคำถามเพิ่มเติม)
+        function toggleDreamReadingText() {
+            const container = document.getElementById('dream-reading-text-container');
+            const toggle = document.getElementById('dream-toggle-reading-text');
+            if (container.classList.contains('hidden-element')) {
+                container.classList.remove('hidden-element');
+                toggle.innerText = '🔼 ซ่อนคำทำนาย';
+            } else {
+                container.classList.add('hidden-element');
+                toggle.innerText = '📜 ...คำทำนายทั้งหมด';
+            }
+        }
+
+        function appendDreamChatMessage(role, text) {
+            const container = document.getElementById('dream-chat-messages');
+            const div = document.createElement('div');
+            div.className = 'chat-msg ' + (role === 'user' ? 'user' : 'reader');
+            div.innerHTML = (role === 'user') ? escapeHtml(text) : formatAiText(text);
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+            return div;
+        }
+
+        // แชทต่อในหน้าคำทำนายฝัน (พ่อหมอจะตอบเฉพาะเรื่องความฝันเดิมเท่านั้น)
+        function sendDreamChatMessage() {
+            if (dreamChatEnded) return;
+            const input = document.getElementById('dreamChatInput');
+            const msg = input.value.trim();
+            if (!msg) return;
+            const seq = dreamRequestSeq;
+
+            // ซ่อนคำทำนายเดิมไว้ด้านบนโดยอัตโนมัติ เพื่อให้เห็นบทสนทนาได้ง่ายขึ้น
+            document.getElementById('dream-reading-text-container').classList.add('hidden-element');
+            const toggleLink = document.getElementById('dream-toggle-reading-text');
+            toggleLink.classList.remove('hidden-element');
+            toggleLink.innerText = '📜 ...คำทำนายทั้งหมด';
+
+            const retryHint = document.getElementById('dreamChatRetryHint');
+            retryHint.classList.add('hidden-element');
+
+            appendDreamChatMessage('user', msg);
+            input.value = '';
+            input.style.height = '42px';
+            input.style.overflowY = 'hidden';
+            input.disabled = true;
+
+            const loadingMsgEl = appendDreamChatMessage('reader', '⏳ กำลังทำนาย กรุณารอสักครู่...');
+            loadingMsgEl.classList.add('loading');
+
+            callApi('continueDream', [dreamTextValue, dreamLastAnswerText, dreamChatHistory, msg, dreamReadingId])
+                .then(function(res) {
+                    if (seq !== dreamRequestSeq) return; // ปิดป็อปอัปไปแล้ว
+                    if (loadingMsgEl && loadingMsgEl.parentNode) loadingMsgEl.parentNode.removeChild(loadingMsgEl);
+                    if (res && res.success) {
+                        appendDreamChatMessage('reader', res.reply);
+                        if (res.related) {
+                            dreamChatHistory.push({ role: 'user', text: msg });
+                            dreamChatHistory.push({ role: 'model', text: res.reply });
+                            input.disabled = false;
+                            input.focus();
+                        } else {
+                            // นอกเรื่องความฝันเดิม (หรือโควต้าแชทเต็ม) จบบทสนทนา แนะนำให้เริ่มทำนายฝันเรื่องใหม่
+                            dreamChatEnded = true;
+                            input.disabled = true;
+                            const endBtn = document.createElement('button');
+                            endBtn.className = 'btn btn-gold';
+                            endBtn.style.marginTop = '6px';
+                            endBtn.innerText = '🔄 ทำนายฝันเรื่องใหม่';
+                            endBtn.onclick = closeDreamResult;
+                            const msgBox = document.getElementById('dream-chat-messages');
+                            msgBox.appendChild(endBtn);
+                            msgBox.scrollTop = msgBox.scrollHeight;
+                        }
+                    } else {
+                        // ส่งไม่สำเร็จ — คืนข้อความเดิมกลับไปที่กล่องพิมพ์ และแจ้งให้กดส่งอีกครั้ง
+                        appendDreamChatMessage('reader', '⚠️ ' + (res && res.error ? res.error : 'เกิดข้อผิดพลาด กรุณาลองใหม่'));
+                        input.value = msg;
+                        input.disabled = false;
+                        retryHint.classList.remove('hidden-element');
+                    }
+                })
+                .catch(function(err) {
+                    if (seq !== dreamRequestSeq) return;
+                    if (loadingMsgEl && loadingMsgEl.parentNode) loadingMsgEl.parentNode.removeChild(loadingMsgEl);
+                    appendDreamChatMessage('reader', '⚠️ เกิดข้อผิดพลาด: ' + err.message);
+                    input.value = msg;
+                    input.disabled = false;
+                    retryHint.classList.remove('hidden-element');
+                });
+        }
+
+        // ปุ่ม "ปิด / เริ่มใหม่" ในป็อปอัปคำทำนายฝัน
+        // ถ้าได้คำทำนายไปแล้ว: ล้างทุกอย่างกลับไปหน้ากรอกความฝันที่ว่างเปล่า
+        // ถ้ายังไม่ได้คำทำนาย (เกิดข้อผิดพลาด / ข้อความไม่ใช่ความฝัน): ปิดป็อปอัป เก็บข้อความที่พิมพ์ไว้ให้แก้ไขต่อได้
+        function closeDreamResult() {
+            if (dreamLastAnswerText) {
+                resetDreamState_(true);
+            } else {
+                dreamRequestSeq++;
+                document.getElementById('dreamResultModal').style.display = 'none';
+                resetDreamResultView_();
+            }
+            loadDreamStats();
+            loadCreditBalanceText();
+        }
+
         function resetGame() {
+            resetCardState_();
+            // [ปรับปรุง] กลับไปหน้ากรอกคำถามของดูดวงไพ่ (ปุ่ม Admin จะกลับมาแสดงที่หน้านี้)
+            selectMode('ai');
+        }
+
+        // ล้างสถานะทั้งหมดของดูดวงไพ่ (ใช้ร่วมกันทั้งตอน "เริ่มใหม่" และตอนกด "ย้อนกลับ" ไปหน้าแรก)
+        function resetCardState_() {
             isGameActive = false;
             selectedIndices = [];
             userQuestionText = '';
@@ -3279,9 +3787,6 @@
             document.getElementById('chatInput').style.height = '42px';
             document.getElementById('chatInput').style.overflowY = 'hidden';
             document.getElementById('chatRetryHint').classList.add('hidden-element');
-            
-            // [ปรับปรุง] เอาหน้าเลือกรูปแบบการพยากรณ์ออกแล้ว กลับไปหน้ากรอกคำถามโดยตรงแทน (ปุ่ม Admin จะกลับมาแสดงที่หน้านี้)
-            selectMode('ai');
         }
 
         function shuffleArray(array) {
