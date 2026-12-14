@@ -1225,6 +1225,8 @@
             <button class="btn" style="font-size:0.9rem; background:#ccc; color:#333;" onclick="goHome()">⬅️ ย้อนกลับ</button>
         </div>
 
+        <div id="incenseStatsText" class="reading-stats-text">📊 กำลังโหลดข้อมูลสถิติ...</div>
+
         <div id="incenseSupportUsBox" class="support-us-box">
             <div class="support-us-title">☕️ สนับสนุนค่ากาแฟและให้กำลังใจพ่อหมอ</div>
             <div class="support-us-text">
@@ -4084,6 +4086,53 @@
             }
         }
 
+        // [เพิ่มใหม่] สถิติจุดธูป (นับแยกจากสถิติดูดวงไพ่/ทำนายฝันโดยสิ้นเชิง เก็บในชีท "บันทึกจุดธูป")
+        let incStatsSeq_ = 0; // ให้ผลลัพธ์ของคำขอล่าสุดเป็นฝ่ายชนะเสมอ (กันตัวเลขเก่ามาเขียนทับตัวเลขใหม่)
+
+        function setIncenseStatsText_(n) {
+            const textEl = document.getElementById('incenseStatsText');
+            if (textEl) textEl.innerText = '🙏 จุดธูปแล้ว ' + n + ' ครั้ง';
+        }
+
+        function loadIncenseStats(retriesLeft) {
+            const textEl = document.getElementById('incenseStatsText');
+            if (typeof retriesLeft !== 'number') {
+                retriesLeft = 2; // ลองรวมทั้งหมด 3 ครั้ง
+                if (textEl) textEl.innerText = '📊 กำลังโหลดข้อมูลสถิติ...';
+            }
+            const seq = ++incStatsSeq_;
+            callApi('getIncenseCount', [], 8000)
+                .then(function(count) {
+                    if (seq !== incStatsSeq_) return;
+                    setIncenseStatsText_((typeof count === 'number') ? count : 0);
+                })
+                .catch(function() {
+                    if (seq !== incStatsSeq_) return;
+                    if (retriesLeft > 0) {
+                        setTimeout(function () { loadIncenseStats(retriesLeft - 1); }, 400);
+                        return;
+                    }
+                    if (textEl) textEl.innerText = '🙏 จุดธูปแล้วหลายครั้ง';
+                });
+        }
+
+        // บันทึกการจุดธูป 1 ครั้งตอนกดปุ่ม "จุดธูป" แล้วอัปเดตตัวเลขทันทีจากยอดล่าสุดที่เซิร์ฟเวอร์ส่งกลับมา
+        // (ทำเบื้องหลังเงียบๆ ถ้าล้มเหลวจะไม่แจ้งเตือนและไม่กระทบการจุดธูปของลูกดวง)
+        function logIncenseLit_(retriesLeft) {
+            if (typeof retriesLeft !== 'number') retriesLeft = 1;
+            const seq = ++incStatsSeq_;
+            callApi('logIncense', [getUserId()], 15000)
+                .then(function(res) {
+                    if (seq !== incStatsSeq_) return;
+                    if (res && typeof res.count === 'number' && res.count > 0) setIncenseStatsText_(res.count);
+                })
+                .catch(function() {
+                    if (retriesLeft > 0) {
+                        setTimeout(function () { logIncenseLit_(retriesLeft - 1); }, 1500);
+                    }
+                });
+        }
+
         // เข้าหน้าจุดธูป (กดปุ่มที่หน้าแรก)
         function openIncenseReading() {
             currentView_ = 'incense';
@@ -4094,6 +4143,7 @@
             resetIncenseState_();
             incLayout_();
             incDrawFrame_(0);
+            loadIncenseStats(); // [เพิ่มใหม่] โหลดสถิติ "จุดธูปแล้ว ... ครั้ง"
             document.getElementById('incensePrayerModal').style.display = 'flex';
             window.scrollTo(0, 0);
         }
@@ -4270,6 +4320,7 @@
             btn.disabled = true;
             btn.innerText = '🔥 ธูปกำลังไหม้...';
             incRaf_ = requestAnimationFrame(incLoop_);
+            logIncenseLit_(); // [เพิ่มใหม่] นับสถิติจุดธูป +1
         }
 
         // แถวของรูปแผ่นที่รอยไหม้ลามมาถึง ณ เวลา t
