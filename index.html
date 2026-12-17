@@ -469,6 +469,17 @@
         }
 
         /* --- READING STATS TEXT (แสดงล่างซ้าย นอกกรอบคำถาม) --- */
+        /* [เพิ่มใหม่] ป้าย "เครดิตเดือนนี้คงเหลือ" ในหน้าจุดธูป (หน้าตาเหมือนป้ายของหน้ากรอกคำถาม/ความฝัน แต่วางต่อท้ายใต้ปุ่มย้อนกลับ) */
+        .credit-balance-text-inline {
+            display: table;
+            margin: 12px auto 0 auto;
+            font-size: 0.78rem;
+            color: #555;
+            font-weight: bold;
+            background: #fff8e1;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
         .reading-stats-text {
             text-align: left;
             font-size: 0.82rem;
@@ -484,27 +495,6 @@
             text-align: center;
             width: 100%;
         }
-
-        /* --- ADMIN BUTTON (มุมขวาของ header แต่ขยับลงมาอยู่ใต้แถบสีน้ำเงิน ติดเส้นขอบล่างของแถบ) --- */
-        .admin-btn {
-            position: absolute;
-            top: 100%;
-            right: 15px;
-            background: var(--primary-color);
-            color: #fff;
-            border: 1px solid rgba(255,255,255,0.7);
-            border-top: none;
-            padding: 6px 14px;
-            border-radius: 0 0 16px 16px;
-            font-size: 0.75rem;
-            font-weight: bold;
-            letter-spacing: 0.5px;
-            cursor: pointer;
-            font-family: 'Sarabun', sans-serif;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.25);
-            z-index: 101;
-        }
-        .admin-btn:hover { background: #2a3eb1; }
 
         /* --- [เพิ่มใหม่] กล่อง "☕️ สนับสนุนพวกเรา" แสดง 2 จุด คือใต้สถิติในหน้ากรอกคำถาม และในหน้าคำทำนาย (เหนือปุ่มปิด) --- */
         .support-us-box {
@@ -583,7 +573,7 @@
             margin: 14px 0 6px;
         }
 
-        /* --- ADMIN MODALS: input ช่องกรอกรหัสผ่าน / รายชื่อลูกดวง --- */
+        /* --- ช่อง input ทั่วไปในป็อปอัป (ใช้ในฟอร์มซื้อเครดิต) --- */
         .text-input {
             width: 100%;
             padding: 10px;
@@ -596,76 +586,6 @@
             box-sizing: border-box;
         }
         .text-input:focus { outline: 2px solid var(--primary-color); }
-
-        /* --- ช่องรหัสผ่านพร้อมปุ่มรูปตา (แสดง/ซ่อนรหัสผ่าน) --- */
-        .password-wrapper {
-            position: relative;
-            margin-top: 10px;
-            margin-bottom: 5px;
-        }
-        .password-wrapper .text-input {
-            margin-top: 0;
-            margin-bottom: 0;
-            padding-right: 42px; /* เว้นที่ด้านขวาให้ปุ่มรูปตา ไม่ให้ทับตัวอักษรรหัสผ่าน */
-        }
-        .password-toggle-btn {
-            position: absolute;
-            top: 50%;
-            right: 4px;
-            transform: translateY(-50%);
-            background: none;
-            border: none;
-            cursor: pointer;
-            font-size: 1.2rem;
-            line-height: 1;
-            padding: 6px 8px;
-            color: #888;
-        }
-        .password-toggle-btn:hover { color: var(--primary-color); }
-
-        .admin-user-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            padding: 10px 6px;
-            border-bottom: 1px solid #eee;
-            text-align: left;
-        }
-        .admin-user-row:last-child { border-bottom: none; }
-        .admin-user-id {
-            font-size: 0.95rem;
-            color: #333;
-            word-break: break-all;
-        }
-        .admin-user-usage {
-            font-size: 0.78rem;
-            color: #777;
-            margin-top: 2px;
-        }
-        .admin-status-btn {
-            flex-shrink: 0;
-            padding: 8px 14px;
-            font-size: 0.8rem;
-            white-space: nowrap;
-        }
-        .admin-user-actions {
-            display: flex;
-            flex-direction: column;
-            align-items: stretch;
-            gap: 6px;
-            flex-shrink: 0;
-        }
-        .btn-block {
-            background-color: #c0392b;
-            color: white;
-        }
-        .admin-user-blocked {
-            font-size: 0.78rem;
-            color: #c0392b;
-            font-weight: bold;
-            margin-top: 2px;
-        }
 
         /* =================================================================================
            [เพิ่มใหม่] ระบบ "ซื้อเครดิต" — สไตล์ฝั่งลูกดวง (เลือกแพ็กเกจ / แจ้งชำระเงิน)
@@ -738,153 +658,6 @@
             border: 1px solid #ddd;
         }
         .required-mark { color: #c0392b; }
-
-        /* =================================================================================
-           [เพิ่มใหม่] หน้าจัดการแอดมิน — แท็บหลัก (จัดการสิทธิ์ / จัดการเครดิต) และแท็บย่อยของจัดการเครดิต
-           ================================================================================= */
-        .admin-main-tabs, .credit-sub-tabs {
-            display: flex;
-            gap: 8px;
-            margin: 12px 0;
-        }
-        .admin-tab-btn {
-            flex: 1;
-            padding: 10px 6px;
-            border: 2px solid var(--primary-color);
-            background: #fff;
-            color: var(--primary-color);
-            border-radius: 10px;
-            font-weight: bold;
-            font-size: 0.85rem;
-            font-family: 'Sarabun', sans-serif;
-            cursor: pointer;
-        }
-        .admin-tab-btn.active {
-            background: var(--primary-color);
-            color: #fff;
-        }
-        .credit-sub-tabs .admin-tab-btn {
-            border-color: #999;
-            color: #666;
-            font-size: 0.8rem;
-            padding: 8px 6px;
-        }
-        .credit-sub-tabs .admin-tab-btn.active {
-            background: #555;
-            border-color: #555;
-            color: #fff;
-        }
-
-        .package-config-row {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 8px;
-        }
-        .package-config-row .package-config-index {
-            width: 22px;
-            flex-shrink: 0;
-            font-weight: bold;
-            color: #777;
-            font-size: 0.85rem;
-        }
-        .package-config-row input {
-            flex: 1;
-            min-width: 0;
-            padding: 8px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            font-family: 'Sarabun', sans-serif;
-            font-size: 0.9rem;
-            box-sizing: border-box;
-        }
-
-        .credit-request-card {
-            border: 1px solid #eee;
-            border-radius: 10px;
-            padding: 10px 12px;
-            margin-bottom: 10px;
-            text-align: left;
-            font-size: 0.85rem;
-        }
-        .credit-request-card .cr-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 8px;
-        }
-        .credit-request-card .cr-id { font-weight: bold; color: #333; }
-        .credit-request-card .cr-line { color: #666; margin-top: 2px; }
-        .credit-status-badge {
-            flex-shrink: 0;
-            padding: 3px 10px;
-            border-radius: 20px;
-            font-size: 0.72rem;
-            font-weight: bold;
-            white-space: nowrap;
-        }
-        .credit-status-badge.pending { background: #fff3cd; color: #856404; }
-        .credit-status-badge.approved { background: #d4edda; color: #1e7e34; }
-        .credit-status-badge.rejected { background: #f8d7da; color: #c0392b; }
-        .credit-request-actions {
-            display: flex;
-            gap: 6px;
-            margin-top: 8px;
-        }
-        .credit-request-actions .btn {
-            font-size: 0.75rem;
-            padding: 6px 12px;
-            margin: 0;
-        }
-        .credit-proof-link {
-            display: inline-block;
-            margin-top: 4px;
-            color: var(--primary-color);
-            font-weight: bold;
-            font-size: 0.8rem;
-        }
-
-        .credit-customer-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            padding: 8px 4px;
-            border-bottom: 1px solid #eee;
-            font-size: 0.85rem;
-        }
-        .credit-customer-row:last-child { border-bottom: none; }
-        .credit-customer-info { min-width: 0; word-break: break-all; }
-        .credit-customer-info .cc-id { font-weight: bold; color: #333; }
-        .credit-customer-info .cc-contact { color: #888; font-size: 0.78rem; }
-        .credit-balance-edit {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            flex-shrink: 0;
-        }
-        .credit-balance-edit input {
-            width: 55px;
-            padding: 6px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            text-align: center;
-            font-family: 'Sarabun', sans-serif;
-        }
-        .credit-balance-edit button {
-            font-size: 0.72rem;
-            padding: 6px 8px;
-            margin: 0;
-        }
-
-        .section-heading {
-            font-weight: bold;
-            color: var(--primary-color);
-            margin: 14px 0 8px 0;
-            font-size: 0.95rem;
-            border-bottom: 2px solid #eee;
-            padding-bottom: 4px;
-        }
 
         /* =====================================================================
            [เพิ่มใหม่] หน้าแรก (เลือกดูดวงไพ่ / ทำนายฝัน) และหน้าทำนายฝัน
@@ -1076,7 +849,6 @@
 <body>
 
     <header>
-        <button id="adminBtn" class="admin-btn" onclick="openAdminLogin()">Admin</button>
         <h1 id="headerTitle">🔮 มหิทธิดวง ดูดวงฟรี</h1>
     </header>
 
@@ -1245,6 +1017,7 @@
             </div>
 
             <button class="btn" style="font-size:0.9rem; background:#ccc; color:#333;" onclick="goHome()">⬅️ ย้อนกลับ</button>
+            <div id="incenseCreditBalanceText" class="credit-balance-text-inline hidden-element"></div>
         </div>
 
         <div id="incenseStatsText" class="reading-stats-text">📊 กำลังโหลดข้อมูลสถิติ...</div>
@@ -1403,142 +1176,6 @@
 
             <div style="margin-top: 20px; border-top: 1px solid #eee; padding-top: 10px;">
                 <button class="btn" onclick="closeDreamResult()">ปิด / เริ่มใหม่</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="adminLoginModal" class="modal">
-        <div class="modal-content">
-            <h2>🔐 Admin Login</h2>
-            <p>กรุณากรอกเบอร์โทรและรหัสผ่านเพื่อเข้าสู่ระบบจัดการ</p>
-            <input type="tel" id="adminPhoneInput" class="text-input" placeholder="เบอร์โทรศัพท์" autocomplete="off" inputmode="numeric" maxlength="10" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);" onkeypress="if(event.key==='Enter'){ document.getElementById('adminPasswordInput').focus(); }" style="margin-bottom:10px;">
-            <div class="password-wrapper">
-                <input type="password" id="adminPasswordInput" class="text-input" placeholder="Password" autocomplete="off" onkeypress="if(event.key==='Enter'){ submitAdminLogin(); }">
-                <button type="button" id="adminPasswordToggleBtn" class="password-toggle-btn" onclick="toggleAdminPasswordVisibility()" aria-label="แสดง/ซ่อนรหัสผ่าน" title="แสดง/ซ่อนรหัสผ่าน">👁️</button>
-            </div>
-            <div id="adminLoginError" class="hint-text hidden-element">⚠️ เบอร์โทรหรือรหัสผ่านไม่ถูกต้อง</div>
-            <div id="adminForgotPasswordMsg" class="hint-text hidden-element" style="color:#2a7a2a;"></div>
-            <div style="text-align:right; margin-top:2px;">
-                <a href="#" id="adminForgotPasswordLink" onclick="submitAdminForgotPassword(); return false;" style="font-size:0.8rem; color:var(--primary-color); text-decoration:underline;">ลืมรหัสผ่าน?</a>
-            </div>
-            <div class="action-area">
-                <button class="btn btn-gold" id="adminLoginSubmitBtn" onclick="submitAdminLogin()">เข้าสู่ระบบ</button>
-                <button class="btn" style="background:#ccc; color:#333;" onclick="closeAdminLogin()">ยกเลิก</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="adminPanelModal" class="modal">
-        <div class="modal-content" style="max-width: 600px;">
-            <h2>👑 หน้าจัดการแอดมิน</h2>
-
-            <!-- [เพิ่มใหม่] แท็บหลัก: จัดการสิทธิ์ / จัดการเครดิต -->
-            <div class="admin-main-tabs">
-                <button type="button" id="adminTabBtnPermissions" class="admin-tab-btn active" onclick="switchAdminMainTab('permissions')">🔐 จัดการสิทธิ์</button>
-                <button type="button" id="adminTabBtnCredit" class="admin-tab-btn" onclick="switchAdminMainTab('credit')">💳 จัดการเครดิต</button>
-            </div>
-
-            <!-- ===== แท็บ 1: จัดการสิทธิ์ (เนื้อหาเดิม) ===== -->
-            <div id="adminTabContentPermissions">
-                <p style="font-size:0.85rem;">
-                    🔒 ล็อค = จำกัดสิทธิ์ตามปกติ (ทำนายได้ 20 ครั้ง/เดือน รีเซ็ตทุกต้นเดือน, แชทเพิ่มได้ 10 ครั้ง/วัน รีเซ็ตทุกเที่ยงคืน)<br>
-                    🔓 ปลดล็อค = ใช้งานได้ไม่จำกัด<br>
-                    🚫 บล็อค = ระงับสิทธิ์ "ออกคำทำนาย" ชั่วคราวเป็นรายวัน (ยังตั้งคำถาม/เปิดไพ่ได้ตามปกติ) ใช้กรณีทำผิดกฎ/สร้างความรำคาญ
-                </p>
-                <div style="display:flex; gap:8px; margin-top:10px; margin-bottom:10px;">
-                    <input type="text" id="adminUserSearchInput" class="text-input" placeholder="🔍 ค้นหาไอดีลูกดวง..." oninput="filterAdminUsers()" style="flex:1; margin:0;">
-                    <select id="adminUserFilterSelect" class="text-input" onchange="filterAdminUsers()" style="flex:0 0 auto; width:auto; margin:0;">
-                        <option value="all">ทั้งหมด</option>
-                        <option value="locked">🔒 ล็อค</option>
-                        <option value="unlocked">🔓 ปลดล็อค</option>
-                        <option value="blocked">🚫 บล็อค</option>
-                    </select>
-                </div>
-                <div id="adminUsersList" style="text-align:left; max-height:50vh; overflow-y:auto;">กำลังโหลดข้อมูล...</div>
-            </div>
-
-            <!-- ===== [เพิ่มใหม่] แท็บ 2: จัดการเครดิต ===== -->
-            <div id="adminTabContentCredit" class="hidden-element">
-                <div class="credit-sub-tabs">
-                    <button type="button" id="creditSubTabBtnPackages" class="admin-tab-btn active" onclick="switchCreditSubTab('packages')">📦 ตั้งค่าแพ็กเกจ</button>
-                    <button type="button" id="creditSubTabBtnRequests" class="admin-tab-btn" onclick="switchCreditSubTab('requests')">🧾 จัดการเครดิต</button>
-                </div>
-
-                <!-- 2.1 ตั้งค่าแพ็กเกจ -->
-                <div id="creditSubContentPackages">
-                    <p style="font-size:0.85rem;">ตั้งค่าแพ็กเกจเครดิตได้สูงสุด 5 รายการ (ระบุจำนวนคำถามและราคา) ช่องไหนไม่ใช้ ให้เว้นว่างหรือใส่ 0 ไว้ได้</p>
-                    <div id="packageConfigList" style="max-height:40vh; overflow-y:auto; margin:10px 0;">กำลังโหลดข้อมูล...</div>
-                    <div id="packageSaveMsg" class="hint-text hidden-element" style="color:#2e7d32; background:#eef8ee;"></div>
-                    <div class="action-area action-area-row">
-                        <button type="button" class="btn btn-blue" id="packageEditBtn" onclick="enablePackageEditing()">✏️ แก้ไข</button>
-                        <button class="btn btn-gold" onclick="saveAdminPackages()">💾 บันทึก</button>
-                    </div>
-                </div>
-
-                <!-- 2.2 จัดการเครดิต: คำขอซื้อเครดิต + ยอดเครดิตคงเหลือ -->
-                <div id="creditSubContentRequests" class="hidden-element">
-                    <input type="text" id="creditSearchInput" class="text-input" placeholder="🔍 ค้นหาไอดี / อีเมล / เบอร์โทร ลูกดวง..." oninput="filterCreditSection()" style="margin-top:10px; margin-bottom:10px;">
-
-                    <div class="section-heading">🧾 คำขอซื้อเครดิตทั้งหมด</div>
-                    <div id="creditRequestsList" style="text-align:left; max-height:32vh; overflow-y:auto;">กำลังโหลดข้อมูล...</div>
-
-                    <div class="section-heading">💰 ยอดเครดิตคงเหลือของลูกดวง</div>
-                    <div id="creditCustomersList" style="text-align:left; max-height:28vh; overflow-y:auto;">กำลังโหลดข้อมูล...</div>
-                </div>
-            </div>
-
-            <div class="action-area">
-                <button class="btn btn-blue" onclick="openChangeAdminPasswordModal()">🔑 เปลี่ยนรหัสผ่าน</button>
-                <button class="btn" style="background:#ccc; color:#333;" onclick="closeAdminPanel()">ปิด</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="changeAdminPasswordModal" class="modal">
-        <div class="modal-content">
-            <h2>🔑 เปลี่ยนรหัสผ่านแอดมิน</h2>
-            <p style="font-size:0.85rem;">ตั้งเบอร์โทรและรหัสผ่านใหม่ของตัวเอง (ถ้าไม่ต้องการเปลี่ยนเบอร์ ปล่อยให้เป็นเบอร์เดิมได้)</p>
-            <label for="changeAdminPhoneInput" style="font-weight:bold; display:block; text-align:left;">เบอร์โทรใหม่:</label>
-            <input type="tel" id="changeAdminPhoneInput" class="text-input" placeholder="เบอร์โทรศัพท์" autocomplete="off" inputmode="numeric" maxlength="10" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);">
-            <label for="changeAdminNewPasswordInput" style="font-weight:bold; display:block; text-align:left; margin-top:10px;">รหัสผ่านใหม่:</label>
-            <input type="password" id="changeAdminNewPasswordInput" class="text-input" placeholder="รหัสผ่านใหม่ (อย่างน้อย 6 ตัวอักษร)" autocomplete="off">
-            <label for="changeAdminConfirmPasswordInput" style="font-weight:bold; display:block; text-align:left; margin-top:10px;">ยืนยันรหัสผ่านใหม่:</label>
-            <input type="password" id="changeAdminConfirmPasswordInput" class="text-input" placeholder="พิมพ์รหัสผ่านใหม่อีกครั้ง" autocomplete="off">
-            <div id="changeAdminPasswordError" class="hint-text hidden-element">⚠️ เกิดข้อผิดพลาด</div>
-            <div id="changeAdminPasswordSuccess" class="hint-text hidden-element" style="color:#2e7d32;">✅ เปลี่ยนรหัสผ่านสำเร็จแล้วครับ</div>
-            <div class="action-area">
-                <button class="btn btn-gold" id="changeAdminPasswordSubmitBtn" onclick="submitChangeAdminPassword()">บันทึก</button>
-                <button class="btn" style="background:#ccc; color:#333;" onclick="closeChangeAdminPasswordModal()">ยกเลิก</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="blockUserModal" class="modal">
-        <div class="modal-content">
-            <h2>🚫 บล็อคลูกดวง</h2>
-            <p style="font-size:0.85rem;">ลูกดวงที่ถูกบล็อค จะยังตั้งคำถามและเปิดไพ่ได้ตามปกติ แต่จะไม่สามารถออกคำทำนายได้จนกว่าจะครบกำหนด หรือแอดมินปลดบล็อคให้ก่อน</p>
-            <p id="blockUserIdText" style="font-weight:bold; word-break:break-all;"></p>
-            <label for="blockDaysInput" style="font-weight:bold; display:block; text-align:left;">ระงับสิทธิ์เป็นเวลา (วัน):</label>
-            <input type="number" id="blockDaysInput" class="text-input" min="1" step="1" value="7">
-            <div id="blockUserError" class="hint-text hidden-element">⚠️ กรุณาระบุจำนวนวันบล็อคให้ถูกต้อง</div>
-            <div class="action-area">
-                <button class="btn btn-gold" onclick="confirmBlockUser()">ยืนยันบล็อค</button>
-                <button class="btn" style="background:#ccc; color:#333;" onclick="closeBlockUserModal()">ยกเลิก</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="blockedNoticeModal" class="modal">
-        <div class="modal-content">
-            <h2>🚫 แจ้งเตือน</h2>
-            <p id="blockedNoticeMessage" style="font-weight:bold; color:#c0392b;"></p>
-            <div class="copy-prompt-box">
-                <p>📸 คุณลูกดวงสามารถแคปหน้าจอ "หน้าไพ่" ที่เปิดอยู่นี้ไว้ก่อน แล้วกดปุ่มด้านล่างเพื่อคัดลอกคำสั่ง (รวมคำทำนายเดิมและคำถามเพิ่มเติมนี้) สำหรับส่งให้ AI (เช่น แอป Gemini) จากนั้นนำภาพที่แคปไว้ไปส่ง พร้อมวางข้อความที่คัดลอกลงไปด้วย ก็จะได้รับคำตอบต่อเนื่องเหมือนกับในหน้าแอปนี้ครับ</p>
-                <button type="button" id="blockedCopyPromptBtn" class="btn btn-blue copy-prompt-btn" onclick="copyBlockedPrompt()">📋 Copy Prompt</button>
-                <div id="blockedCopyPromptFeedback" class="copy-prompt-feedback hidden-element">✅ คัดลอกแล้ว! นำไปวางพร้อมภาพที่แคปไว้ในแอป AI ได้เลยครับ</div>
-            </div>
-            <div class="action-area">
-                <button class="btn" style="background:#ccc; color:#333;" onclick="closeBlockedNoticeModal()">ปิด</button>
             </div>
         </div>
     </div>
@@ -1783,7 +1420,7 @@
         // - ถ้าโควต้าฟรีของเมนูนั้นหมด และไม่มีเครดิตสะสมเหลือ จะขึ้นป็อปอัปแจ้ง > ปิด = กลับหน้าแรก / สนับสนุนพ่อหมอ = เปิดป็อปอัปสนับสนุน
         // =============================================================================================
         const QUOTA_MENU_LABELS_ = { card: 'ดูดวงไพ่มหิทธิเลข', dream: 'ทำนายฝัน', incense: 'จุดธูปตัวเลขท้าวธนบดี' };
-        let quotaState_ = null; // { limit, unlimited, remaining:{card,dream,incense}, creditBalance, monthKey }
+        let quotaState_ = null; // { limit, remaining:{card,dream,incense}, creditBalance, monthKey }
 
         function currentMonthKey_() {
             const d = new Date();
@@ -1796,7 +1433,6 @@
                 if (!res || !res.quota) return;
                 quotaState_ = {
                     limit: Number(res.quota.limit) || 5,
-                    unlimited: !!res.quota.unlimited,
                     remaining: res.quota.remaining || {},
                     creditBalance: Number(res.creditBalance) || 0,
                     monthKey: currentMonthKey_()
@@ -1822,7 +1458,6 @@
         function isMenuQuotaExhausted_(menu) {
             const st = quotaState_;
             if (!st || st.monthKey !== currentMonthKey_()) return false;
-            if (st.unlimited) return false;
             const remaining = (typeof st.remaining[menu] === 'number') ? st.remaining[menu] : 1;
             return remaining <= 0 && st.creditBalance <= 0;
         }
@@ -2024,19 +1659,6 @@
                 });
         }
 
-        // [ปรับปรุง] ควบคุมปุ่ม Admin บน header ตามหน้าที่กำลังแสดงอยู่
-        // (เอาหน้าเลือกรูปแบบการพยากรณ์ออกแล้ว เริ่มต้นที่หน้ากรอกคำถามโดยตรง ปุ่ม Admin จึงย้ายมาแสดงที่หน้านี้แทน)
-        // 'question' = หน้ากรอกคำถาม (ai-input-section) -> แสดงปุ่ม Admin
-        // 'none'     = หน้าอื่น ๆ (เลือกไพ่ / ผลคำทำนาย) -> ซ่อนปุ่ม Admin
-        function setHeaderMode_(mode) {
-            const adminBtn = document.getElementById('adminBtn');
-            if (mode === 'question') {
-                adminBtn.classList.remove('hidden-element');
-            } else {
-                adminBtn.classList.add('hidden-element');
-            }
-        }
-
         // [เพิ่มใหม่] ชื่อหัวเว็บตามหน้าที่แสดงอยู่ (หน้าดูดวงไพ่ใช้ชื่อเดิม)
         const HEADER_TITLES_ = {
             home: '🔮 มหิทธิดวง ดูดวงฟรี',
@@ -2049,7 +1671,7 @@
             if (el) el.innerText = HEADER_TITLES_[view] || HEADER_TITLES_.home;
         }
 
-        // [เพิ่มใหม่] แสดงหน้าแรก (ซ่อนทุกหน้าอื่น และซ่อนปุ่ม Admin)
+        // [เพิ่มใหม่] แสดงหน้าแรก (ซ่อนทุกหน้าอื่น)
         function showHome_() {
             currentView_ = 'home';
             document.getElementById('home-section').classList.remove('hidden-element');
@@ -2057,7 +1679,6 @@
             document.getElementById('game-area').classList.add('hidden-element');
             document.getElementById('dream-input-section').classList.add('hidden-element');
             document.getElementById('incense-section').classList.add('hidden-element'); // [เพิ่มใหม่] ซ่อนหน้าจุดธูปตัวเลขท้าวธนบดี
-            setHeaderMode_('none');
             setHeaderTitle_('home');
         }
 
@@ -2090,7 +1711,6 @@
             }
             loadReadingStats();
             loadCreditBalanceText(); // [เพิ่มใหม่]
-            setHeaderMode_('question'); // หน้ากรอกคำถาม -> แสดงปุ่ม Admin
         }
 
         function startAiProcess() {
@@ -2127,7 +1747,6 @@
             userQuestionText = q;
             document.getElementById('ai-input-section').classList.add('hidden-element');
             document.getElementById('game-area').classList.remove('hidden-element');
-            setHeaderMode_('none'); // หน้าเลือกไพ่/คำพยากรณ์ -> ไม่แสดงปุ่ม Admin
 
             renderStackedDeck();
             startShuffle(SELECT_COUNT_AI);
@@ -2600,10 +2219,6 @@
                         btn.classList.remove('hidden-element');
                         refreshQuotaState_();
                         showQuotaExhaustedModal_(response.menu || 'card');
-                    } else if (response && response.blocked) {
-                        // ลูกดวงถูกแอดมินบล็อคอยู่ ยังตั้งคำถาม/เปิดไพ่ได้ปกติ แต่ขอคำทำนายไม่ได้ชั่วคราว
-                        btn.classList.remove('hidden-element');
-                        showBlockedNoticeModal(response.daysRemaining);
                     } else {
                         showAiErrorMessage("⚠️ " + (response && response.error ? response.error : "เกิดข้อผิดพลาดไม่ทราบสาเหตุ"));
                         btn.classList.remove('hidden-element');
@@ -2734,10 +2349,11 @@
             const uid = getUserId();
             // [ปรับปรุง] แสดงยอดเครดิตที่ทั้งหน้ากรอกคำถามของดูดวงไพ่ และหน้ากรอกความฝัน (ใช้เครดิตก้อนเดียวกัน)
             // [ปรับปรุง] โควต้าฟรีนับแยกตามเมนู จึงรับข้อความแยกของหน้าดูดวงไพ่ / หน้าทำนายฝัน (ถ้าส่งมาค่าเดียวจะใช้ข้อความเดียวกันทั้งสองหน้า)
-            const setText = function(cardText, dreamText) {
+            const setText = function(cardText, dreamText, incenseText) {
                 const texts = {
                     creditBalanceText: cardText,
-                    dreamCreditBalanceText: (typeof dreamText === 'string') ? dreamText : cardText
+                    dreamCreditBalanceText: (typeof dreamText === 'string') ? dreamText : cardText,
+                    incenseCreditBalanceText: (typeof incenseText === 'string') ? incenseText : cardText
                 };
                 Object.keys(texts).forEach(function(id) {
                     const el = document.getElementById(id);
@@ -2760,7 +2376,8 @@
                     const fallbackTotal = (res && typeof res.totalCreditBalance === 'number') ? res.totalCreditBalance : 0;
                     const cardBalance = (totals && typeof totals.card === 'number') ? totals.card : fallbackTotal;
                     const dreamBalance = (totals && typeof totals.dream === 'number') ? totals.dream : fallbackTotal;
-                    setText('💰 เครดิตเดือนนี้คงเหลือ ' + cardBalance + ' ครั้ง', '💰 เครดิตเดือนนี้คงเหลือ ' + dreamBalance + ' ครั้ง');
+                    const incenseBalance = (totals && typeof totals.incense === 'number') ? totals.incense : fallbackTotal;
+                    setText('💰 เครดิตเดือนนี้คงเหลือ ' + cardBalance + ' ครั้ง', '💰 เครดิตเดือนนี้คงเหลือ ' + dreamBalance + ' ครั้ง', '💰 เครดิตเดือนนี้คงเหลือ ' + incenseBalance + ' ครั้ง');
                     if (res && res.phone) creditContactPhone = res.phone;
                     if (res && res.email) creditContactEmail = res.email;
                 })
@@ -3062,785 +2679,8 @@
             return d + ' ' + THAI_MONTHS[m - 1] + ' ' + y;
         }
 
-        // ===================== ระบบ Admin (ล็อค/ปลดล็อคสิทธิ์ลูกดวง) =====================
-        let adminPhoneCache = '';
-        let adminPasswordCache = '';
-        let allAdminUsers = []; // เก็บรายชื่อลูกดวงทั้งหมดที่โหลดมาล่าสุด ไว้ใช้กรองตอนค้นหาไอดี โดยไม่ต้องโหลดซ้ำ
-
-        function openAdminLogin() {
-            const pwInput = document.getElementById('adminPasswordInput');
-            pwInput.value = '';
-            pwInput.type = 'password';
-            document.getElementById('adminPhoneInput').value = '';
-            document.getElementById('adminPasswordToggleBtn').innerText = '👁️';
-            document.getElementById('adminLoginError').classList.add('hidden-element');
-            document.getElementById('adminForgotPasswordMsg').classList.add('hidden-element');
-            document.getElementById('adminLoginModal').style.display = 'flex';
-            setTimeout(function() {
-                document.getElementById('adminPhoneInput').focus();
-            }, 100);
-        }
-
-        function toggleAdminPasswordVisibility() {
-            const input = document.getElementById('adminPasswordInput');
-            const btn = document.getElementById('adminPasswordToggleBtn');
-            if (input.type === 'password') {
-                input.type = 'text';
-                btn.innerText = '🙈';
-            } else {
-                input.type = 'password';
-                btn.innerText = '👁️';
-            }
-        }
-
-        function closeAdminLogin() {
-            document.getElementById('adminLoginModal').style.display = 'none';
-        }
-
-        // ตรวจสอบเบอร์โทร+รหัสผ่านฝั่งเซิร์ฟเวอร์เท่านั้น (ไม่มีการเช็ครหัสผ่านฝังไว้ในหน้าเว็บอีกต่อไป)
-        function submitAdminLogin() {
-            const phone = document.getElementById('adminPhoneInput').value.trim();
-            const pass = document.getElementById('adminPasswordInput').value;
-            const errorEl = document.getElementById('adminLoginError');
-            errorEl.classList.add('hidden-element');
-
-            if (!phone || !pass) {
-                errorEl.innerText = '⚠️ กรุณากรอกเบอร์โทรและรหัสผ่านให้ครบ';
-                errorEl.classList.remove('hidden-element');
-                return;
-            }
-            if (!/^[0-9]{10}$/.test(phone)) {
-                errorEl.innerText = '⚠️ กรุณากรอกเบอร์โทรเป็นตัวเลข 10 หลักเท่านั้น';
-                errorEl.classList.remove('hidden-element');
-                return;
-            }
-
-            const loginBtn = document.getElementById('adminLoginSubmitBtn');
-            if (loginBtn) loginBtn.disabled = true;
-
-            callApi('adminLogin', [phone, pass])
-                .then(function(res) {
-                    if (loginBtn) loginBtn.disabled = false;
-                    if (res && res.success) {
-                        adminPhoneCache = phone;
-                        adminPasswordCache = pass;
-                        document.getElementById('adminLoginModal').style.display = 'none';
-                        openAdminPanel();
-                    } else {
-                        errorEl.innerText = '⚠️ ' + ((res && res.error) ? res.error : 'เบอร์โทรหรือรหัสผ่านไม่ถูกต้อง');
-                        errorEl.classList.remove('hidden-element');
-                    }
-                })
-                .catch(function(err) {
-                    if (loginBtn) loginBtn.disabled = false;
-                    errorEl.innerText = '⚠️ เข้าสู่ระบบไม่สำเร็จ: ' + err.message;
-                    errorEl.classList.remove('hidden-element');
-                });
-        }
-
-        // [เพิ่มใหม่] ลืมรหัสผ่านแอดมิน - รีเซ็ตรหัสผ่านทุกบัญชีแอดมินเป็นรหัสใหม่แบบสุ่ม แล้วส่งไปทางอีเมลแอดมินที่ผูกไว้กับระบบ
-        function submitAdminForgotPassword() {
-            const link = document.getElementById('adminForgotPasswordLink');
-            const errorEl = document.getElementById('adminLoginError');
-            const msgEl = document.getElementById('adminForgotPasswordMsg');
-            errorEl.classList.add('hidden-element');
-            msgEl.classList.add('hidden-element');
-
-            if (!confirm('ระบบจะรีเซ็ตรหัสผ่านแอดมินทุกบัญชี แล้วส่งรหัสผ่านใหม่ไปยังอีเมลแอดมินที่ผูกไว้กับระบบ ยืนยันหรือไม่?')) return;
-
-            link.style.pointerEvents = 'none';
-            link.innerText = 'กำลังส่งอีเมล...';
-
-            callApi('adminForgotPassword', [])
-                .then(function(res) {
-                    if (res && res.success) {
-                        msgEl.innerText = '✅ ' + res.message;
-                        msgEl.classList.remove('hidden-element');
-                    } else {
-                        errorEl.innerText = '⚠️ ' + ((res && res.error) ? res.error : 'ส่งอีเมลไม่สำเร็จ กรุณาลองใหม่');
-                        errorEl.classList.remove('hidden-element');
-                    }
-                })
-                .catch(function(err) {
-                    errorEl.innerText = '⚠️ เกิดข้อผิดพลาด: ' + err.message;
-                    errorEl.classList.remove('hidden-element');
-                })
-                .then(function() {
-                    link.style.pointerEvents = '';
-                    link.innerText = 'ลืมรหัสผ่าน?';
-                });
-        }
-
-        function openAdminPanel() {
-            document.getElementById('adminPanelModal').style.display = 'flex';
-            document.getElementById('adminUserSearchInput').value = '';
-            switchAdminMainTab('permissions'); // [เพิ่มใหม่] เปิดมาที่แท็บ "จัดการสิทธิ์" เป็นค่าเริ่มต้นเสมอ
-            refreshAdminUsersList();
-        }
-
-        // โหลดรายชื่อลูกดวงใหม่จากเซิร์ฟเวอร์ โดยคงคำค้นหาที่แอดมินพิมพ์ไว้อยู่ (ใช้ตอนรีเฟรชหลังล็อค/ปลดล็อค/บล็อค/ปลดบล็อค)
-        function refreshAdminUsersList() {
-            document.getElementById('adminUsersList').innerText = 'กำลังโหลดข้อมูล...';
-
-            callApi('adminGetAllUsers', [adminPhoneCache, adminPasswordCache])
-                .then(function(res) {
-                    if (res && res.success) {
-                        allAdminUsers = res.users || [];
-                        filterAdminUsers();
-                    } else {
-                        allAdminUsers = [];
-                        document.getElementById('adminUsersList').innerText = '⚠️ ' + (res && res.error ? res.error : 'โหลดข้อมูลไม่สำเร็จ');
-                    }
-                })
-                .catch(function(err) {
-                    allAdminUsers = [];
-                    document.getElementById('adminUsersList').innerText = '⚠️ เกิดข้อผิดพลาด: ' + err.message;
-                });
-        }
-
-        // กรองรายชื่อลูกดวงตามข้อความค้นหาไอดี + ตัวกรองสถานะ (ทั้งหมด/ล็อค/ปลดล็อค/บล็อค)
-        // (ค้นหาจากข้อมูลที่โหลดมาแล้ว ไม่ต้องยิงคำขอไปเซิร์ฟเวอร์ใหม่ทุกครั้งที่พิมพ์หรือเปลี่ยนตัวกรอง)
-        function filterAdminUsers() {
-            const query = document.getElementById('adminUserSearchInput').value.trim().toLowerCase();
-            const statusFilter = document.getElementById('adminUserFilterSelect').value;
-
-            let filtered = allAdminUsers;
-            if (statusFilter === 'locked') {
-                filtered = filtered.filter(function(u) { return u.status !== 'unlocked'; });
-            } else if (statusFilter === 'unlocked') {
-                filtered = filtered.filter(function(u) { return u.status === 'unlocked'; });
-            } else if (statusFilter === 'blocked') {
-                filtered = filtered.filter(function(u) { return !!u.blocked; });
-            }
-
-            if (query) {
-                filtered = filtered.filter(function(u) {
-                    return u.userId && u.userId.toLowerCase().indexOf(query) !== -1;
-                });
-            }
-
-            const isFiltering = !!query || statusFilter !== 'all';
-            renderAdminUsersList(filtered, isFiltering);
-        }
-
-        function closeAdminPanel() {
-            document.getElementById('adminPanelModal').style.display = 'none';
-        }
-
-        // ===================== [เพิ่มใหม่] ระบบ Admin: แท็บหลัก จัดการสิทธิ์ / จัดการเครดิต =====================
-        function switchAdminMainTab(tab) {
-            const permBtn = document.getElementById('adminTabBtnPermissions');
-            const creditBtn = document.getElementById('adminTabBtnCredit');
-            const permContent = document.getElementById('adminTabContentPermissions');
-            const creditContent = document.getElementById('adminTabContentCredit');
-
-            if (tab === 'credit') {
-                permBtn.classList.remove('active');
-                creditBtn.classList.add('active');
-                permContent.classList.add('hidden-element');
-                creditContent.classList.remove('hidden-element');
-                switchCreditSubTab('packages');
-                loadAdminPackages();
-                loadCreditRequestsAndCustomers();
-            } else {
-                creditBtn.classList.remove('active');
-                permBtn.classList.add('active');
-                creditContent.classList.add('hidden-element');
-                permContent.classList.remove('hidden-element');
-            }
-        }
-
-        // แท็บย่อยของ "จัดการเครดิต": ตั้งค่าแพ็กเกจ / คำขอซื้อเครดิต+ยอดคงเหลือ
-        function switchCreditSubTab(tab) {
-            const pkgBtn = document.getElementById('creditSubTabBtnPackages');
-            const reqBtn = document.getElementById('creditSubTabBtnRequests');
-            const pkgContent = document.getElementById('creditSubContentPackages');
-            const reqContent = document.getElementById('creditSubContentRequests');
-
-            if (tab === 'requests') {
-                pkgBtn.classList.remove('active');
-                reqBtn.classList.add('active');
-                pkgContent.classList.add('hidden-element');
-                reqContent.classList.remove('hidden-element');
-            } else {
-                reqBtn.classList.remove('active');
-                pkgBtn.classList.add('active');
-                reqContent.classList.add('hidden-element');
-                pkgContent.classList.remove('hidden-element');
-            }
-        }
-
-        // ===================== [เพิ่มใหม่] ระบบ Admin: ตั้งค่าแพ็กเกจเครดิต (สูงสุด 5 รายการ) =====================
-        function loadAdminPackages() {
-            const container = document.getElementById('packageConfigList');
-            container.innerHTML = 'กำลังโหลดข้อมูล...';
-            document.getElementById('packageSaveMsg').classList.add('hidden-element');
-            const editBtn = document.getElementById('packageEditBtn');
-            if (editBtn) editBtn.disabled = false; // โหลดใหม่ทุกครั้งให้เริ่มที่สถานะล็อค ต้องกดแก้ไขก่อนเสมอ
-
-            callApi('adminGetPackages', [adminPhoneCache, adminPasswordCache])
-                .then(function(res) {
-                    if (!res || !res.success) {
-                        container.innerHTML = '⚠️ ' + ((res && res.error) ? res.error : 'โหลดข้อมูลไม่สำเร็จ');
-                        return;
-                    }
-                    container.innerHTML = '';
-                    res.packages.forEach(function(pkg) {
-                        const row = document.createElement('div');
-                        row.className = 'package-config-row';
-
-                        const idxSpan = document.createElement('span');
-                        idxSpan.className = 'package-config-index';
-                        idxSpan.innerText = pkg.id + '.';
-
-                        const qInput = document.createElement('input');
-                        qInput.type = 'number';
-                        qInput.min = '0';
-                        qInput.placeholder = 'จำนวนคำถาม';
-                        qInput.value = pkg.questions || '';
-                        qInput.id = 'pkgQuestions_' + pkg.id;
-                        qInput.disabled = true; // [เพิ่มใหม่] ล็อคไว้ก่อนเสมอ ต้องกดปุ่ม "✏️ แก้ไข" ก่อนถึงจะแก้ไขได้
-
-                        const pInput = document.createElement('input');
-                        pInput.type = 'number';
-                        pInput.min = '0';
-                        pInput.placeholder = 'ราคา (บาท)';
-                        pInput.value = pkg.price || '';
-                        pInput.id = 'pkgPrice_' + pkg.id;
-                        pInput.disabled = true; // [เพิ่มใหม่] ล็อคไว้ก่อนเสมอ ต้องกดปุ่ม "✏️ แก้ไข" ก่อนถึงจะแก้ไขได้
-
-                        row.appendChild(idxSpan);
-                        row.appendChild(qInput);
-                        row.appendChild(pInput);
-                        container.appendChild(row);
-                    });
-                })
-                .catch(function(err) {
-                    container.innerHTML = '⚠️ เกิดข้อผิดพลาด: ' + err.message;
-                });
-        }
-
-        // [เพิ่มใหม่] ปลดล็อคช่องตั้งค่าแพ็กเกจทั้งหมดให้แก้ไขได้ หลังจากกดปุ่ม "✏️ แก้ไข" เท่านั้น
-        function enablePackageEditing() {
-            for (let id = 1; id <= 5; id++) {
-                const qEl = document.getElementById('pkgQuestions_' + id);
-                const pEl = document.getElementById('pkgPrice_' + id);
-                if (qEl) qEl.disabled = false;
-                if (pEl) pEl.disabled = false;
-            }
-            const editBtn = document.getElementById('packageEditBtn');
-            if (editBtn) editBtn.disabled = true;
-        }
-
-        function saveAdminPackages() {
-            const packages = [];
-            for (let id = 1; id <= 5; id++) {
-                const qEl = document.getElementById('pkgQuestions_' + id);
-                const pEl = document.getElementById('pkgPrice_' + id);
-                packages.push({
-                    questions: qEl ? (Number(qEl.value) || 0) : 0,
-                    price: pEl ? (Number(pEl.value) || 0) : 0
-                });
-            }
-
-            const msgEl = document.getElementById('packageSaveMsg');
-            msgEl.classList.add('hidden-element');
-
-            callApi('adminSavePackages', [adminPhoneCache, adminPasswordCache, packages])
-                .then(function(res) {
-                    if (res && res.success) {
-                        // บันทึกสำเร็จแล้วล็อคช่องกลับเหมือนเดิม ต้องกดปุ่ม "✏️ แก้ไข" ใหม่ทุกครั้งถ้าจะแก้ไขอีก
-                        for (let id = 1; id <= 5; id++) {
-                            const qEl = document.getElementById('pkgQuestions_' + id);
-                            const pEl = document.getElementById('pkgPrice_' + id);
-                            if (qEl) qEl.disabled = true;
-                            if (pEl) pEl.disabled = true;
-                        }
-                        const editBtn = document.getElementById('packageEditBtn');
-                        if (editBtn) editBtn.disabled = false;
-                        msgEl.innerText = '✅ บันทึกแพ็กเกจสำเร็จแล้วครับ';
-                        msgEl.classList.remove('hidden-element');
-                        setTimeout(function() { msgEl.classList.add('hidden-element'); }, 2500);
-                    } else {
-                        alert((res && res.error) ? res.error : 'บันทึกไม่สำเร็จ');
-                    }
-                })
-                .catch(function(err) {
-                    alert('เกิดข้อผิดพลาด: ' + err.message);
-                });
-        }
-
-        // ===================== [เพิ่มใหม่] ระบบ Admin: คำขอซื้อเครดิต + ยอดเครดิตคงเหลือของลูกดวง =====================
-        let allCreditRequests = [];
-        let allCreditCustomers = [];
-
-        function loadCreditRequestsAndCustomers() {
-            document.getElementById('creditSearchInput').value = '';
-            document.getElementById('creditRequestsList').innerText = 'กำลังโหลดข้อมูล...';
-            document.getElementById('creditCustomersList').innerText = 'กำลังโหลดข้อมูล...';
-
-            callApi('adminGetCreditRequests', [adminPhoneCache, adminPasswordCache])
-                .then(function(res) {
-                    allCreditRequests = (res && res.success) ? res.requests : [];
-                    if (!res || !res.success) {
-                        document.getElementById('creditRequestsList').innerText = '⚠️ ' + ((res && res.error) ? res.error : 'โหลดข้อมูลไม่สำเร็จ');
-                    }
-                    filterCreditSection();
-                })
-                .catch(function(err) {
-                    allCreditRequests = [];
-                    document.getElementById('creditRequestsList').innerText = '⚠️ เกิดข้อผิดพลาด: ' + err.message;
-                });
-
-            callApi('adminGetCreditCustomers', [adminPhoneCache, adminPasswordCache])
-                .then(function(res) {
-                    allCreditCustomers = (res && res.success) ? res.customers : [];
-                    if (!res || !res.success) {
-                        document.getElementById('creditCustomersList').innerText = '⚠️ ' + ((res && res.error) ? res.error : 'โหลดข้อมูลไม่สำเร็จ');
-                    }
-                    filterCreditSection();
-                })
-                .catch(function(err) {
-                    allCreditCustomers = [];
-                    document.getElementById('creditCustomersList').innerText = '⚠️ เกิดข้อผิดพลาด: ' + err.message;
-                });
-        }
-
-        // ค้นหาไอดี/อีเมล/เบอร์โทร ครอบคลุมทั้งรายการคำขอซื้อเครดิตและรายชื่อลูกดวงที่มียอดเครดิต
-        function filterCreditSection() {
-            const query = document.getElementById('creditSearchInput').value.trim().toLowerCase();
-
-            const filteredRequests = !query ? allCreditRequests : allCreditRequests.filter(function(r) {
-                return (r.userId && String(r.userId).toLowerCase().indexOf(query) !== -1) ||
-                       (r.email && String(r.email).toLowerCase().indexOf(query) !== -1) ||
-                       (r.phone && String(r.phone).indexOf(query) !== -1);
-            });
-            renderCreditRequests(filteredRequests);
-
-            const filteredCustomers = !query ? allCreditCustomers : allCreditCustomers.filter(function(c) {
-                return (c.userId && String(c.userId).toLowerCase().indexOf(query) !== -1) ||
-                       (c.email && String(c.email).toLowerCase().indexOf(query) !== -1) ||
-                       (c.phone && String(c.phone).indexOf(query) !== -1);
-            });
-            renderCreditCustomers(filteredCustomers);
-        }
-
-        const CREDIT_STATUS_LABELS_ = {
-            pending: { cls: 'pending', text: '⏳ รออนุมัติ' },
-            rejected: { cls: 'rejected', text: '❌ ปฏิเสธแล้ว' }
-        };
-
-        function renderCreditRequests(requests) {
-            const container = document.getElementById('creditRequestsList');
-            container.innerHTML = '';
-
-            if (!requests || requests.length === 0) {
-                container.innerHTML = '<div class="empty-state-text">ไม่พบคำขอซื้อเครดิต</div>';
-                return;
-            }
-
-            requests.forEach(function(r) {
-                const card = document.createElement('div');
-                card.className = 'credit-request-card';
-
-                const top = document.createElement('div');
-                top.className = 'cr-top';
-
-                const shortId = r.userId ? String(r.userId).slice(-5) : '-----';
-                const idDiv = document.createElement('div');
-                idDiv.innerHTML =
-                    '<div class="cr-id">ID...' + shortId + '</div>' +
-                    '<div class="cr-line">📧 ' + (r.email || '-') + '</div>' +
-                    '<div class="cr-line">📱 ' + (r.phone || '-') + '</div>' +
-                    '<div class="cr-line">📦 ' + r.packageQuestions + ' คำถาม / ' + Number(r.packagePrice).toLocaleString('th-TH') + ' บาท</div>' +
-                    '<div class="cr-line">💵 แจ้งโอน ' + Number(r.amountPaid).toLocaleString('th-TH') + ' บาท เมื่อ ' + formatThaiDate(r.transferDate) + ' เวลา ' + r.transferTime + '</div>' +
-                    '<div class="cr-line">🕒 ส่งคำขอเมื่อ ' + r.createdAt + '</div>';
-
-                const badge = document.createElement('span');
-                let statusInfo;
-                if (r.status === 'approved') {
-                    statusInfo = { cls: 'approved', text: '✅ อนุมัติแล้ว (' + (r.approvedBy === 'email' ? 'ทางอีเมล' : 'จากหน้าจัดการ') + ')' };
-                } else {
-                    statusInfo = CREDIT_STATUS_LABELS_[r.status] || CREDIT_STATUS_LABELS_.pending;
-                }
-                badge.className = 'credit-status-badge ' + statusInfo.cls;
-                badge.innerText = statusInfo.text;
-
-                top.appendChild(idDiv);
-                top.appendChild(badge);
-                card.appendChild(top);
-
-                if (r.proofUrl) {
-                    const link = document.createElement('a');
-                    link.href = r.proofUrl;
-                    link.target = '_blank';
-                    link.rel = 'noopener';
-                    link.className = 'credit-proof-link';
-                    link.innerText = '📎 ดูหลักฐานการโอนเงิน';
-                    card.appendChild(link);
-                }
-
-                const actions = document.createElement('div');
-                actions.className = 'credit-request-actions';
-
-                const approveBtn = document.createElement('button');
-                approveBtn.className = 'btn btn-green';
-                approveBtn.innerText = (r.status === 'approved') ? '✅ อนุมัติแล้ว' : '✅ อนุมัติ';
-                // [ตามที่กำหนด] ถ้าอนุมัติไปแล้วไม่ว่าทางไหน (รวมถึงจากอีเมล) ปุ่มนี้จะกดไม่ได้อีก
-                approveBtn.disabled = (r.status !== 'pending');
-
-                const rejectBtn = document.createElement('button');
-                rejectBtn.className = 'btn btn-block';
-                rejectBtn.innerText = '❌ ปฏิเสธ';
-                rejectBtn.disabled = (r.status !== 'pending');
-
-                approveBtn.onclick = function() { approveCreditRequestAdmin(r.requestId, approveBtn, rejectBtn); };
-                rejectBtn.onclick = function() { rejectCreditRequestAdmin(r.requestId, approveBtn, rejectBtn); };
-
-                actions.appendChild(approveBtn);
-                actions.appendChild(rejectBtn);
-                card.appendChild(actions);
-
-                container.appendChild(card);
-            });
-        }
-
-        function approveCreditRequestAdmin(requestId, approveBtn, rejectBtn) {
-            approveBtn.disabled = true;
-            rejectBtn.disabled = true;
-            callApi('adminApproveCreditRequest', [adminPhoneCache, adminPasswordCache, requestId])
-                .then(function(res) {
-                    if (!res || !res.success) {
-                        alert((res && res.error) ? res.error : 'อนุมัติไม่สำเร็จ');
-                    }
-                    loadCreditRequestsAndCustomers();
-                })
-                .catch(function(err) {
-                    alert('เกิดข้อผิดพลาด: ' + err.message);
-                    approveBtn.disabled = false;
-                    rejectBtn.disabled = false;
-                });
-        }
-
-        function rejectCreditRequestAdmin(requestId, approveBtn, rejectBtn) {
-            if (!confirm('ยืนยันปฏิเสธคำขอนี้หรือไม่?')) return;
-            approveBtn.disabled = true;
-            rejectBtn.disabled = true;
-            callApi('adminRejectCreditRequest', [adminPhoneCache, adminPasswordCache, requestId])
-                .then(function(res) {
-                    if (!res || !res.success) {
-                        alert((res && res.error) ? res.error : 'ปฏิเสธไม่สำเร็จ');
-                    }
-                    loadCreditRequestsAndCustomers();
-                })
-                .catch(function(err) {
-                    alert('เกิดข้อผิดพลาด: ' + err.message);
-                    approveBtn.disabled = false;
-                    rejectBtn.disabled = false;
-                });
-        }
-
-        function renderCreditCustomers(customers) {
-            const container = document.getElementById('creditCustomersList');
-            container.innerHTML = '';
-
-            if (!customers || customers.length === 0) {
-                container.innerHTML = '<div class="empty-state-text">ยังไม่มีลูกดวงที่มีข้อมูลเครดิต</div>';
-                return;
-            }
-
-            customers.forEach(function(c) {
-                const row = document.createElement('div');
-                row.className = 'credit-customer-row';
-
-                const shortId = c.userId ? String(c.userId).slice(-5) : '-----';
-                const info = document.createElement('div');
-                info.className = 'credit-customer-info';
-                info.innerHTML = '<div class="cc-id">ID...' + shortId + '</div>' +
-                    '<div class="cc-contact">' + (c.email || '-') + ' | ' + (c.phone || '-') + '</div>';
-
-                const editWrap = document.createElement('div');
-                editWrap.className = 'credit-balance-edit';
-
-                const input = document.createElement('input');
-                input.type = 'number';
-                input.min = '0';
-                input.value = c.creditBalance;
-                input.disabled = true; // [เพิ่มใหม่] ล็อคไว้ก่อนเสมอ ต้องกดปุ่มดินสอเพื่อปลดล็อคก่อนถึงจะแก้ไขได้ กันแก้ไขพลาดโดยไม่ตั้งใจ
-
-                const editBtn = document.createElement('button');
-                editBtn.type = 'button';
-                editBtn.className = 'btn btn-blue';
-                editBtn.innerText = '✏️';
-                editBtn.title = 'แก้ไขยอดเครดิต';
-                editBtn.onclick = function() {
-                    input.disabled = false;
-                    input.focus();
-                    input.select();
-                };
-
-                const saveBtn = document.createElement('button');
-                saveBtn.className = 'btn btn-blue';
-                saveBtn.innerText = '💾';
-                saveBtn.title = 'บันทึกยอดเครดิต';
-                saveBtn.onclick = function() { saveCustomerCredit(c.userId, input, saveBtn); };
-
-                editWrap.appendChild(input);
-                editWrap.appendChild(editBtn);
-                editWrap.appendChild(saveBtn);
-
-                row.appendChild(info);
-                row.appendChild(editWrap);
-                container.appendChild(row);
-            });
-        }
-
-        function saveCustomerCredit(userId, inputEl, btnEl) {
-            const newBalance = Number(inputEl.value);
-            if (isNaN(newBalance) || newBalance < 0) {
-                alert('กรุณาระบุจำนวนเครดิตให้ถูกต้อง (ต้องไม่ติดลบ)');
-                return;
-            }
-            btnEl.disabled = true;
-            callApi('adminUpdateUserCredit', [adminPhoneCache, adminPasswordCache, userId, newBalance])
-                .then(function(res) {
-                    btnEl.disabled = false;
-                    if (res && res.success) {
-                        inputEl.disabled = true; // [เพิ่มใหม่] บันทึกสำเร็จแล้วล็อคกลับ ต้องกดปุ่มดินสอใหม่ทุกครั้งถ้าจะแก้ไขอีก
-                        btnEl.innerText = '✅';
-                        setTimeout(function() { btnEl.innerText = '💾'; }, 1500);
-                    } else {
-                        alert((res && res.error) ? res.error : 'บันทึกไม่สำเร็จ');
-                    }
-                })
-                .catch(function(err) {
-                    btnEl.disabled = false;
-                    alert('เกิดข้อผิดพลาด: ' + err.message);
-                });
-        }
-
-        // ===================== ระบบ Admin: เปลี่ยนรหัสผ่านของตัวเอง =====================
-        function openChangeAdminPasswordModal() {
-            document.getElementById('changeAdminPhoneInput').value = adminPhoneCache;
-            document.getElementById('changeAdminNewPasswordInput').value = '';
-            document.getElementById('changeAdminConfirmPasswordInput').value = '';
-            document.getElementById('changeAdminPasswordError').classList.add('hidden-element');
-            document.getElementById('changeAdminPasswordSuccess').classList.add('hidden-element');
-            document.getElementById('changeAdminPasswordModal').style.display = 'flex';
-        }
-
-        function closeChangeAdminPasswordModal() {
-            document.getElementById('changeAdminPasswordModal').style.display = 'none';
-        }
-
-        function submitChangeAdminPassword() {
-            const newPhone = document.getElementById('changeAdminPhoneInput').value.trim();
-            const newPassword = document.getElementById('changeAdminNewPasswordInput').value;
-            const confirmPassword = document.getElementById('changeAdminConfirmPasswordInput').value;
-            const errorEl = document.getElementById('changeAdminPasswordError');
-            const successEl = document.getElementById('changeAdminPasswordSuccess');
-            errorEl.classList.add('hidden-element');
-            successEl.classList.add('hidden-element');
-
-            if (!newPhone || !newPassword) {
-                errorEl.innerText = '⚠️ กรุณากรอกเบอร์โทรและรหัสผ่านใหม่ให้ครบ';
-                errorEl.classList.remove('hidden-element');
-                return;
-            }
-            if (!/^[0-9]{10}$/.test(newPhone)) {
-                errorEl.innerText = '⚠️ กรุณากรอกเบอร์โทรเป็นตัวเลข 10 หลักเท่านั้น';
-                errorEl.classList.remove('hidden-element');
-                return;
-            }
-            if (newPassword.length < 6) {
-                errorEl.innerText = '⚠️ รหัสผ่านใหม่ต้องมีอย่างน้อย 6 ตัวอักษร';
-                errorEl.classList.remove('hidden-element');
-                return;
-            }
-            if (newPassword !== confirmPassword) {
-                errorEl.innerText = '⚠️ รหัสผ่านใหม่ทั้ง 2 ช่องไม่ตรงกัน';
-                errorEl.classList.remove('hidden-element');
-                return;
-            }
-
-            const submitBtn = document.getElementById('changeAdminPasswordSubmitBtn');
-            if (submitBtn) submitBtn.disabled = true;
-
-            callApi('adminChangePassword', [adminPhoneCache, adminPasswordCache, newPhone, newPassword])
-                .then(function(res) {
-                    if (submitBtn) submitBtn.disabled = false;
-                    if (res && res.success) {
-                        adminPhoneCache = res.phone || newPhone;
-                        adminPasswordCache = newPassword;
-                        successEl.classList.remove('hidden-element');
-                        setTimeout(function() { closeChangeAdminPasswordModal(); }, 1200);
-                    } else {
-                        errorEl.innerText = '⚠️ ' + ((res && res.error) ? res.error : 'เปลี่ยนรหัสผ่านไม่สำเร็จ');
-                        errorEl.classList.remove('hidden-element');
-                    }
-                })
-                .catch(function(err) {
-                    if (submitBtn) submitBtn.disabled = false;
-                    errorEl.innerText = '⚠️ เกิดข้อผิดพลาด: ' + err.message;
-                    errorEl.classList.remove('hidden-element');
-                });
-        }
-
-        function renderAdminUsersList(users, isSearchResult) {
-            const container = document.getElementById('adminUsersList');
-            container.innerHTML = '';
-
-            if (!users || users.length === 0) {
-                container.innerHTML = '<div class="empty-state-text">' +
-                    (isSearchResult ? 'ไม่พบไอดีที่ค้นหา' : 'ยังไม่มีลูกดวงในระบบ') +
-                    '</div>';
-                return;
-            }
-
-            users.forEach(function(u) {
-                const row = document.createElement('div');
-                row.className = 'admin-user-row';
-
-                const info = document.createElement('div');
-                const idLine = document.createElement('div');
-                idLine.className = 'admin-user-id';
-                idLine.innerText = u.userId;
-                const usageLine = document.createElement('div');
-                usageLine.className = 'admin-user-usage';
-                const quotaLimit = u.quotaLimit || 5; // [ปรับปรุง] โควต้าฟรีแยกตามเมนู เมนูละ 5 ครั้ง/เดือน
-                usageLine.innerText = 'เดือนนี้ ไพ่ ' + (u.cardCountThisMonth || 0) + '/' + quotaLimit + ' · ฝัน ' + (u.dreamCountThisMonth || 0) + '/' + quotaLimit + ' · ธูป ' + (u.incenseCountThisMonth || 0) + '/' + quotaLimit + '   |   แชทเพิ่มวันนี้ ' + u.chatCountToday + '/10 ครั้ง';
-                info.appendChild(idLine);
-                info.appendChild(usageLine);
-
-                if (u.blocked) {
-                    const blockLine = document.createElement('div');
-                    blockLine.className = 'admin-user-blocked';
-                    blockLine.innerText = '🚫 ถูกบล็อคถึง ' + u.blockedUntil + ' (เหลืออีก ' + u.daysRemaining + ' วัน)';
-                    info.appendChild(blockLine);
-                }
-
-                row.appendChild(info);
-
-                const actionsWrap = document.createElement('div');
-                actionsWrap.className = 'admin-user-actions';
-
-                const isLocked = (u.status !== 'unlocked');
-                const statusBtn = document.createElement('button');
-                statusBtn.className = 'btn admin-status-btn ' + (isLocked ? 'btn-gold' : 'btn-green');
-                statusBtn.innerText = isLocked ? '🔒 ล็อค' : '🔓 ปลดล็อค';
-                statusBtn.onclick = function() {
-                    toggleUserLock(u.userId, isLocked ? 'unlocked' : 'locked', statusBtn);
-                };
-                actionsWrap.appendChild(statusBtn);
-
-                const blockBtn = document.createElement('button');
-                blockBtn.className = 'btn admin-status-btn ' + (u.blocked ? 'btn-green' : 'btn-block');
-                blockBtn.innerText = u.blocked ? '✅ ปลดบล็อค' : '🚫 บล็อค';
-                blockBtn.onclick = function() {
-                    if (u.blocked) {
-                        unblockUser(u.userId, blockBtn);
-                    } else {
-                        openBlockUserModal(u.userId);
-                    }
-                };
-                actionsWrap.appendChild(blockBtn);
-
-                row.appendChild(actionsWrap);
-                container.appendChild(row);
-            });
-        }
-
-        function toggleUserLock(userId, newStatus, btnEl) {
-            btnEl.disabled = true;
-            callApi('adminSetUserStatus', [adminPhoneCache, adminPasswordCache, userId, newStatus])
-                .then(function(res) {
-                    if (res && res.success) {
-                        refreshAdminUsersList();
-                    } else {
-                        btnEl.disabled = false;
-                        alert((res && res.error) ? res.error : 'เปลี่ยนสถานะไม่สำเร็จ');
-                    }
-                })
-                .catch(function(err) {
-                    btnEl.disabled = false;
-                    alert('เกิดข้อผิดพลาด: ' + err.message);
-                });
-        }
-
-        // ===================== ระบบ Admin: บล็อค/ปลดบล็อค ลูกดวง (ระงับสิทธิ์ "ออกคำทำนาย" ชั่วคราว) =====================
-        let blockUserTargetId = '';
-
-        function openBlockUserModal(userId) {
-            blockUserTargetId = userId;
-            document.getElementById('blockUserIdText').innerText = userId;
-            document.getElementById('blockDaysInput').value = '7';
-            document.getElementById('blockUserError').classList.add('hidden-element');
-            document.getElementById('blockUserModal').style.display = 'flex';
-        }
-
-        function closeBlockUserModal() {
-            document.getElementById('blockUserModal').style.display = 'none';
-            blockUserTargetId = '';
-        }
-
-        function confirmBlockUser() {
-            const days = Number(document.getElementById('blockDaysInput').value);
-            if (!days || days <= 0) {
-                document.getElementById('blockUserError').classList.remove('hidden-element');
-                return;
-            }
-            const uid = blockUserTargetId;
-            document.getElementById('blockUserModal').style.display = 'none';
-
-            callApi('adminBlockUser', [adminPhoneCache, adminPasswordCache, uid, days])
-                .then(function(res) {
-                    if (res && res.success) {
-                        refreshAdminUsersList();
-                    } else {
-                        alert((res && res.error) ? res.error : 'บล็อคไม่สำเร็จ');
-                    }
-                })
-                .catch(function(err) {
-                    alert('เกิดข้อผิดพลาด: ' + err.message);
-                });
-        }
-
-        function unblockUser(userId, btnEl) {
-            if (btnEl) btnEl.disabled = true;
-            callApi('adminUnblockUser', [adminPhoneCache, adminPasswordCache, userId])
-                .then(function(res) {
-                    if (res && res.success) {
-                        refreshAdminUsersList();
-                    } else {
-                        if (btnEl) btnEl.disabled = false;
-                        alert((res && res.error) ? res.error : 'ปลดบล็อคไม่สำเร็จ');
-                    }
-                })
-                .catch(function(err) {
-                    if (btnEl) btnEl.disabled = false;
-                    alert('เกิดข้อผิดพลาด: ' + err.message);
-                });
-        }
-
-        // ===================== ป็อปอัปแจ้งเตือนลูกดวงที่ถูกบล็อค (กดปุ่ม "ออกคำทำนาย" ไม่ได้) =====================
-        function showBlockedNoticeModal(daysRemaining) {
-            const days = (daysRemaining && daysRemaining > 0) ? daysRemaining : 0;
-            document.getElementById('blockedNoticeMessage').innerText =
-                'ขออภัยอย่างสูง คุณลูกดวงถูกระงับการออกคำทำนายเป็นเวลา ' + days + ' วัน';
-            document.getElementById('blockedCopyPromptFeedback').classList.add('hidden-element');
-            document.getElementById('blockedNoticeModal').style.display = 'flex';
-        }
-
-        function closeBlockedNoticeModal() {
-            document.getElementById('blockedNoticeModal').style.display = 'none';
-        }
-
-        function copyBlockedPrompt() {
-            copyPredictionPromptToEl(document.getElementById('blockedCopyPromptFeedback'), buildCopyPromptText());
-        }
-
         // ===================== [เพิ่มใหม่] ระบบ "ทำนายฝัน" =====================
-        // ใช้รหัสลูกดวง (getUserId) โควต้า/เครดิต กล่องสนับสนุน และปุ่มแอดมิน ร่วมกับดูดวงไพ่ทั้งหมด
+        // ใช้รหัสลูกดวง (getUserId) เครดิตสะสม และกล่องสนับสนุน ร่วมกับดูดวงไพ่ (โควต้าฟรีนับแยกเมนู)
         // คำทำนายฝันแสดงเป็นป็อปอัปเหมือนผลไพ่ (dreamResultModal) พร้อมกล่องแชทต่อที่ถามได้เฉพาะเรื่องความฝันเดิม
         let dreamTextValue = '';
         let dreamReadingId = null;
@@ -3879,7 +2719,6 @@
             document.getElementById('home-section').classList.add('hidden-element');
             document.getElementById('dream-input-section').classList.remove('hidden-element');
             setHeaderTitle_('dream');
-            setHeaderMode_('question'); // หน้ากรอกความฝัน -> แสดงปุ่ม Admin เหมือนหน้ากรอกคำถามของไพ่
             loadDreamStats();
             loadCreditBalanceText();
             document.getElementById('userDream').focus();
@@ -3976,9 +2815,6 @@
                         resetDreamResultView_();
                         refreshQuotaState_();
                         showQuotaExhaustedModal_(response.menu || 'dream');
-                    } else if (response && response.blocked) {
-                        const days = (response.daysRemaining && response.daysRemaining > 0) ? response.daysRemaining : 0;
-                        showDreamError_('🚫 ขออภัยอย่างสูง คุณลูกดวงถูกระงับการออกคำทำนายเป็นเวลา ' + days + ' วัน', false);
                     } else {
                         showDreamError_('⚠️ ' + (response && response.error ? response.error : 'เกิดข้อผิดพลาดไม่ทราบสาเหตุ'), true);
                     }
@@ -4148,7 +2984,7 @@
 
         function resetGame() {
             resetCardState_();
-            // [ปรับปรุง] กลับไปหน้ากรอกคำถามของดูดวงไพ่ (ปุ่ม Admin จะกลับมาแสดงที่หน้านี้)
+            // [ปรับปรุง] กลับไปหน้ากรอกคำถามของดูดวงไพ่
             selectMode('ai');
         }
 
@@ -4166,7 +3002,6 @@
             
             document.getElementById('confirmModal').style.display = 'none';
             document.getElementById('resultModal').style.display = 'none';
-            document.getElementById('blockedNoticeModal').style.display = 'none';
             document.getElementById('ai-input-section').classList.add('hidden-element');
             document.getElementById('game-area').classList.add('hidden-element');
             document.getElementById('ai-actions').classList.add('hidden-element');
@@ -4309,7 +3144,7 @@
                         return;
                     }
                     if (seq === incStatsSeq_ && res && typeof res.count === 'number' && res.count > 0) setIncenseStatsText_(res.count);
-                    refreshQuotaState_();
+                    loadCreditBalanceText(); // รีเฟรชข้อความเครดิตคงเหลือ + สถานะโควต้า (ครั้งนี้อาจหักโควต้าฟรี/เครดิตสะสม)
                     startIncenseBurn_();
                 })
                 .catch(function() {
@@ -4326,11 +3161,11 @@
             document.getElementById('home-section').classList.add('hidden-element');
             document.getElementById('incense-section').classList.remove('hidden-element');
             setHeaderTitle_('incense');
-            setHeaderMode_('none');
             resetIncenseState_();
             incLayout_();
             incDrawFrame_(0);
             loadIncenseStats(); // [เพิ่มใหม่] โหลดสถิติ "จุดธูปแล้ว ... ครั้ง"
+            loadCreditBalanceText(); // [เพิ่มใหม่] แสดง "เครดิตเดือนนี้คงเหลือ" ในหน้าจุดธูปด้วย
             document.getElementById('incensePrayerModal').style.display = 'flex';
             window.scrollTo(0, 0);
         }
