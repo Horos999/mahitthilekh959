@@ -561,6 +561,28 @@
             color: #555;
         }
 
+        /* --- [เพิ่มใหม่] ป็อปอัปแจ้ง "โควต้าเดือนนี้หมดแล้ว" และป็อปอัปสนับสนุนค่ากาแฟ (ซ้อนอยู่เหนือป็อปอัปอื่นเสมอ) --- */
+        #quotaExhaustedModal, #quotaSupportModal { z-index: 1200; }
+        .quota-popup-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 4px;
+            margin-top: 6px;
+        }
+        .quota-popup-sub {
+            font-size: 0.85rem !important;
+            color: #888 !important;
+            margin-bottom: 14px !important;
+        }
+        .quota-popup-note {
+            color: #c0001a;
+            font-weight: bold;
+            font-size: 0.92rem;
+            line-height: 1.7;
+            margin: 14px 0 6px;
+        }
+
         /* --- ADMIN MODALS: input ช่องกรอกรหัสผ่าน / รายชื่อลูกดวง --- */
         .text-input {
             width: 100%;
@@ -1532,6 +1554,45 @@
         </div>
     </div>
 
+    <!-- ===================== [เพิ่มใหม่] ป็อปอัปแจ้ง "โควต้าเดือนนี้หมดแล้ว" (เมนูละ 5 ครั้ง/เดือน) ===================== -->
+    <div id="quotaExhaustedModal" class="modal">
+        <div class="modal-content">
+            <h2>🙏 โควต้าเดือนนี้หมดแล้ว</h2>
+            <p>สวัสดีครับคุณลูกดวงที่รัก<br>โควต้าฟรีของเมนู <b id="quotaExhaustedMenuName"></b> ประจำเดือนนี้ของท่านครบ <span id="quotaExhaustedLimit">5</span> ครั้งแล้วครับ</p>
+            <p>หากท่านอยากดูต่อทันที ขอเชิญสนับสนุนค่ากาแฟพ่อหมอ ☕️ เพื่อรับเครดิตเพิ่ม หรือกลับมาใหม่ในเดือนหน้า โควต้าจะรีเซ็ตให้ท่านใหม่ พ่อหมอรอต้อนรับด้วยความยินดีครับ ✨</p>
+            <p class="quota-popup-sub">เมนูอื่นที่ยังมีโควต้า ยังใช้งานได้ตามปกตินะครับ</p>
+            <div class="quota-popup-actions">
+                <button type="button" class="btn" style="background:#ccc; color:#333;" onclick="closeQuotaExhaustedModal_()">ปิด</button>
+                <button type="button" class="btn btn-gold" onclick="openQuotaSupportModal_()">☕️ สนับสนุนพ่อหมอ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== [เพิ่มใหม่] ป็อปอัปสนับสนุนค่ากาแฟพ่อหมอ (เปิดจากป็อปอัปโควต้าหมด) — เนื้อหาเหมือนกล่องที่หน้ากรอกคำถาม/หน้าคำทำนาย ===================== -->
+    <div id="quotaSupportModal" class="modal">
+        <div class="modal-content">
+            <div id="quotaSupportUsBox" class="support-us-box" style="margin-top:0;">
+                <div class="support-us-title">☕️ สนับสนุนค่ากาแฟและให้กำลังใจพ่อหมอ</div>
+                <div class="support-us-text">
+                </div>
+                <div class="support-us-bank">
+                    <div class="support-us-bank-line">ธนาคารไทยพาณิชย์ เลขที่บัญชี <b>4092444133</b></div>
+                    <div class="support-us-bank-line">ชื่อบัญชี นัฐพงษ์ วิละขันคำ</div>
+                    <button type="button" class="copy-account-btn support-us-copy-btn" onclick="copySupportAccountNumber('supportCopyFeedback6')">📋 คัดลอกเลขบัญชี</button>
+                    <br>
+                    <a href="https://lh3.googleusercontent.com/d/1YE4wkKoX15pf_R7D_ZFpWdVgf0pr7Nr9" download="qr-code-สนับสนุนกาแฟ.jpg" target="_blank" rel="noopener" class="btn support-us-qr-btn">⬇️ โหลด QR. PromptPay (พร้อมเพย์)</a>
+                    <div id="supportCopyFeedback6" class="copy-prompt-feedback hidden-element">✅ คัดลอกเลขบัญชีแล้ว</div>
+                </div>
+                <div class="support-us-thanks">
+                      ขอบคุณสำหรับทุกกำลังใจครับ ❤️</div>
+            </div>
+            <div class="quota-popup-note">🙏 เมื่อท่านสนับสนุนค่ากาแฟพ่อหมอเรียบร้อยแล้ว กรุณาปัดหน้าจอทิ้งแล้วเข้ามาใหม่อีกครั้ง ระบบจะเพิ่มเครดิตให้ท่านโดยอัตโนมัติครับ ✨<br>(กดคัดลอกเลขบัญชี หรือโหลด QR รายการละ 10 เครดิต สะสมได้ไม่หมดอายุ)</div>
+            <div class="quota-popup-actions">
+                <button type="button" class="btn" style="background:#ccc; color:#333;" onclick="closeQuotaSupportModal_()">ปิด</button>
+            </div>
+        </div>
+    </div>
+
     <!-- ============================================================================
          [เพิ่มใหม่] ระบบ "ซื้อเครดิต" ฝั่งลูกดวง — ขั้นตอน: กรอกข้อมูลติดต่อ (ครั้งแรก) > เลือกแพ็กเกจ >
          ดูข้อมูลชำระเงิน > แจ้งชำระเงิน (แนบหลักฐาน) > ผลการแจ้ง
@@ -1710,7 +1771,94 @@
 
             // เตรียมกองไพ่ไว้เงียบ ๆ เบื้องหลังตั้งแต่เปิดเว็บ เพื่อให้พอลูกดวงกดเข้าหน้าดูดวงไพ่ ก็พร้อมใช้งานเร็วที่สุด
             ensureDeckLoading_();
+
+            // [เพิ่มใหม่] ตอนเปิดหน้าเว็บ/รีเฟรชหน้าจอ: แปลงรายการสนับสนุนที่ค้างอยู่ (คัดลอกเลขบัญชี/โหลด QR) เป็นเครดิตสะสม
+            // แล้วโหลดสถานะโควต้ารายเมนู (ทำเฉพาะตอนโหลดหน้าเว็บเท่านั้น จึงได้เครดิตหลังปัดทิ้งแล้วเข้าใหม่)
+            initQuotaAndSupportCredits_();
         };
+
+        // =============================================================================================
+        // [เพิ่มใหม่] ระบบโควต้าฟรีรายเดือนแยกตามเมนู (ดูดวงไพ่ / ทำนายฝัน / จุดธูป เมนูละ 5 ครั้ง/เดือน)
+        // - เซิร์ฟเวอร์เป็นผู้ตัดสินจริง (Code.gs) ฝั่งนี้แค่เก็บสถานะล่าสุดไว้เพื่อแสดงป็อปอัปได้ทันทีตอนกดเมนู
+        // - ถ้าโควต้าฟรีของเมนูนั้นหมด และไม่มีเครดิตสะสมเหลือ จะขึ้นป็อปอัปแจ้ง > ปิด = กลับหน้าแรก / สนับสนุนพ่อหมอ = เปิดป็อปอัปสนับสนุน
+        // =============================================================================================
+        const QUOTA_MENU_LABELS_ = { card: 'ดูดวงไพ่มหิทธิเลข', dream: 'ทำนายฝัน', incense: 'จุดธูปตัวเลขท้าวธนบดี' };
+        let quotaState_ = null; // { limit, unlimited, remaining:{card,dream,incense}, creditBalance, monthKey }
+
+        function currentMonthKey_() {
+            const d = new Date();
+            return d.getFullYear() + '-' + (d.getMonth() + 1);
+        }
+
+        // เก็บสถานะโควต้าล่าสุดจากผลของ getUserCreditStatus
+        function applyQuotaStatus_(res) {
+            try {
+                if (!res || !res.quota) return;
+                quotaState_ = {
+                    limit: Number(res.quota.limit) || 5,
+                    unlimited: !!res.quota.unlimited,
+                    remaining: res.quota.remaining || {},
+                    creditBalance: Number(res.creditBalance) || 0,
+                    monthKey: currentMonthKey_()
+                };
+            } catch (e) { /* เงียบไว้ ไม่กระทบการใช้งาน */ }
+        }
+
+        // ดึงสถานะโควต้าจากเซิร์ฟเวอร์มาเก็บไว้ (ไม่แตะข้อความบนหน้าจอ)
+        function refreshQuotaState_() {
+            return callApi('getUserCreditStatus', [getUserId()], 15000)
+                .then(applyQuotaStatus_)
+                .catch(function () { /* เงียบไว้ */ });
+        }
+
+        // เรียกครั้งเดียวตอนโหลดหน้าเว็บ: รับเครดิตจากการสนับสนุนที่ค้างอยู่ก่อน แล้วค่อยโหลดสถานะโควต้า (จะได้เห็นเครดิตที่เพิ่งเพิ่ม)
+        function initQuotaAndSupportCredits_() {
+            callApi('claimSupportCredits', [getUserId()], 20000)
+                .catch(function () { /* รับเครดิตไม่สำเร็จรอบนี้ ไม่เป็นไร รอบหน้าที่เปิดเว็บจะลองใหม่ให้เอง */ })
+                .then(function () { return refreshQuotaState_(); });
+        }
+
+        // โควต้าฟรีของเมนูนี้หมด และไม่มีเครดิตสะสมเหลือ ใช่หรือไม่ (ถ้ายังไม่รู้สถานะ ให้ผ่านไปก่อน เซิร์ฟเวอร์จะตัดสินเอง)
+        function isMenuQuotaExhausted_(menu) {
+            const st = quotaState_;
+            if (!st || st.monthKey !== currentMonthKey_()) return false;
+            if (st.unlimited) return false;
+            const remaining = (typeof st.remaining[menu] === 'number') ? st.remaining[menu] : 1;
+            return remaining <= 0 && st.creditBalance <= 0;
+        }
+
+        // ใช้ตอนกดเมนูที่หน้าแรก: ถ้าโควต้าหมดจะขึ้นป็อปอัปแล้วคืน true (ให้หยุดไม่เข้าเมนู)
+        function guardMenuQuota_(menu) {
+            if (!isMenuQuotaExhausted_(menu)) return false;
+            showQuotaExhaustedModal_(menu);
+            return true;
+        }
+
+        function showQuotaExhaustedModal_(menu) {
+            document.getElementById('quotaExhaustedMenuName').innerText = QUOTA_MENU_LABELS_[menu] || '';
+            document.getElementById('quotaExhaustedLimit').innerText = (quotaState_ && quotaState_.limit) ? quotaState_.limit : 5;
+            document.getElementById('quotaSupportModal').style.display = 'none';
+            document.getElementById('quotaExhaustedModal').style.display = 'flex';
+        }
+
+        // ปุ่ม "ปิด" ในป็อปอัปโควต้าหมด -> กลับหน้าแรก (หน้าทางเข้า)
+        function closeQuotaExhaustedModal_() {
+            document.getElementById('quotaExhaustedModal').style.display = 'none';
+            goHome();
+        }
+
+        // ปุ่ม "สนับสนุนพ่อหมอ" -> เปิดป็อปอัปสนับสนุนค่ากาแฟ
+        function openQuotaSupportModal_() {
+            document.getElementById('quotaExhaustedModal').style.display = 'none';
+            document.getElementById('supportCopyFeedback6').classList.add('hidden-element');
+            document.getElementById('quotaSupportModal').style.display = 'flex';
+        }
+
+        // ปุ่ม "ปิด" ในป็อปอัปสนับสนุน -> กลับหน้าแรก
+        function closeQuotaSupportModal_() {
+            document.getElementById('quotaSupportModal').style.display = 'none';
+            goHome();
+        }
 
         /**
          * [แก้บั๊ก] "สับไพ่ไม่ได้ ค้าง" — สาเหตุเดิม: กองไพ่ (allCardUrls) ถูกโหลดแค่ครั้งเดียวตอนเปิดหน้าเว็บ
@@ -1923,6 +2071,7 @@
 
         // [เพิ่มใหม่] ปุ่ม "ดูดวงไพ่มหิทธิเลข" ที่หน้าแรก
         function openCardReading() {
+            if (guardMenuQuota_('card')) return; // [เพิ่มใหม่] โควต้าดูดวงไพ่เดือนนี้หมด -> ขึ้นป็อปอัปแทน
             currentView_ = 'card';
             document.getElementById('home-section').classList.add('hidden-element');
             setHeaderTitle_('card');
@@ -2446,6 +2595,11 @@
                         // [ปรับปรุง] กล่อง "ขอความสนับสนุนเรา" ให้แสดงหลังได้รับคำทำนายแล้วเท่านั้น
                         // (ตอนเปิดไพ่แต่ยังไม่ได้กดขอคำทำนาย หรือกำลังรอผลอยู่ จะยังไม่แสดง)
                         document.getElementById('resultSupportUsBox').classList.remove('hidden-element');
+                    } else if (response && response.quotaExceeded) {
+                        // [เพิ่มใหม่] โควต้าดูดวงไพ่ของเดือนนี้หมด (และไม่มีเครดิตสะสม) -> ขึ้นป็อปอัป ปิดแล้วกลับหน้าแรก
+                        btn.classList.remove('hidden-element');
+                        refreshQuotaState_();
+                        showQuotaExhaustedModal_(response.menu || 'card');
                     } else if (response && response.blocked) {
                         // ลูกดวงถูกแอดมินบล็อคอยู่ ยังตั้งคำถาม/เปิดไพ่ได้ปกติ แต่ขอคำทำนายไม่ได้ชั่วคราว
                         btn.classList.remove('hidden-element');
@@ -2579,11 +2733,16 @@
         function loadCreditBalanceText(retriesLeft) {
             const uid = getUserId();
             // [ปรับปรุง] แสดงยอดเครดิตที่ทั้งหน้ากรอกคำถามของดูดวงไพ่ และหน้ากรอกความฝัน (ใช้เครดิตก้อนเดียวกัน)
-            const setText = function(text) {
-                ['creditBalanceText', 'dreamCreditBalanceText'].forEach(function(id) {
+            // [ปรับปรุง] โควต้าฟรีนับแยกตามเมนู จึงรับข้อความแยกของหน้าดูดวงไพ่ / หน้าทำนายฝัน (ถ้าส่งมาค่าเดียวจะใช้ข้อความเดียวกันทั้งสองหน้า)
+            const setText = function(cardText, dreamText) {
+                const texts = {
+                    creditBalanceText: cardText,
+                    dreamCreditBalanceText: (typeof dreamText === 'string') ? dreamText : cardText
+                };
+                Object.keys(texts).forEach(function(id) {
                     const el = document.getElementById(id);
                     if (el) {
-                        el.innerText = text;
+                        el.innerText = texts[id];
                         el.classList.remove('hidden-element');
                     }
                 });
@@ -2596,8 +2755,12 @@
                 .then(function(res) {
                     // [ปรับปรุง] แสดง "เครดิตเดือนนี้คงเหลือ" แบบรวมทั้งหมด (เครดิตที่ซื้อไว้ + โควต้าฟรีของเดือนนี้ที่ยังเหลือ)
                     // ไม่ใช่แค่เครดิตที่ซื้อไว้อย่างเดียวเหมือนเดิม
-                    const totalBalance = (res && typeof res.totalCreditBalance === 'number') ? res.totalCreditBalance : 0;
-                    setText('💰 เครดิตเดือนนี้คงเหลือ ' + totalBalance + ' ครั้ง');
+                    applyQuotaStatus_(res); // [เพิ่มใหม่] เก็บสถานะโควต้ารายเมนูไว้ใช้ตัดสินใจขึ้นป็อปอัปตอนกดเมนู
+                    const totals = (res && res.quota && res.quota.total) ? res.quota.total : null;
+                    const fallbackTotal = (res && typeof res.totalCreditBalance === 'number') ? res.totalCreditBalance : 0;
+                    const cardBalance = (totals && typeof totals.card === 'number') ? totals.card : fallbackTotal;
+                    const dreamBalance = (totals && typeof totals.dream === 'number') ? totals.dream : fallbackTotal;
+                    setText('💰 เครดิตเดือนนี้คงเหลือ ' + cardBalance + ' ครั้ง', '💰 เครดิตเดือนนี้คงเหลือ ' + dreamBalance + ' ครั้ง');
                     if (res && res.phone) creditContactPhone = res.phone;
                     if (res && res.email) creditContactEmail = res.email;
                 })
@@ -2723,7 +2886,7 @@
         function copySupportAccountNumber(feedbackElId) {
             copyPredictionPromptToEl(document.getElementById(feedbackElId), PAYMENT_ACCOUNT_NUMBER_DISPLAY);
             // [เพิ่มใหม่] บันทึกลงชีท "บันทึกสนับสนุน" ว่า ID นี้กดคัดลอกเลขบัญชี (feedbackElId ใช้บอกตำแหน่งที่กด)
-            const placeMap = { supportCopyFeedback1: 'question', supportCopyFeedback2: 'result', supportCopyFeedback3: 'dream_question', supportCopyFeedback4: 'dream_result', supportCopyFeedback5: 'incense' };
+            const placeMap = { supportCopyFeedback1: 'question', supportCopyFeedback2: 'result', supportCopyFeedback3: 'dream_question', supportCopyFeedback4: 'dream_result', supportCopyFeedback5: 'incense', supportCopyFeedback6: 'quota_popup' };
             logSupportAction_('copy_account', placeMap[feedbackElId] || 'question');
         }
 
@@ -2762,6 +2925,7 @@
             if (el.closest('#resultSupportUsBox')) return 'result';
             if (el.closest('#dreamResultSupportUsBox')) return 'dream_result';
             if (el.closest('#dreamQuestionSupportUsBox')) return 'dream_question';
+            if (el.closest('#quotaSupportUsBox')) return 'quota_popup'; // [เพิ่มใหม่] กล่องสนับสนุนในป็อปอัปโควต้าหมด
             if (el.closest('#incenseSupportUsBox')) return 'incense'; // [เพิ่มใหม่] กล่องสนับสนุนในหน้าจุดธูป
             return 'question';
         }
@@ -3543,7 +3707,8 @@
                 idLine.innerText = u.userId;
                 const usageLine = document.createElement('div');
                 usageLine.className = 'admin-user-usage';
-                usageLine.innerText = 'ทำนายเดือนนี้ ' + u.readingCountThisMonth + '/20 ครั้ง   |   แชทเพิ่มวันนี้ ' + u.chatCountToday + '/10 ครั้ง';
+                const quotaLimit = u.quotaLimit || 5; // [ปรับปรุง] โควต้าฟรีแยกตามเมนู เมนูละ 5 ครั้ง/เดือน
+                usageLine.innerText = 'เดือนนี้ ไพ่ ' + (u.cardCountThisMonth || 0) + '/' + quotaLimit + ' · ฝัน ' + (u.dreamCountThisMonth || 0) + '/' + quotaLimit + ' · ธูป ' + (u.incenseCountThisMonth || 0) + '/' + quotaLimit + '   |   แชทเพิ่มวันนี้ ' + u.chatCountToday + '/10 ครั้ง';
                 info.appendChild(idLine);
                 info.appendChild(usageLine);
 
@@ -3709,6 +3874,7 @@
 
         // เปิดหน้ากรอกความฝัน (กดปุ่ม "ทำนายฝัน" ที่หน้าแรก)
         function openDreamReading() {
+            if (guardMenuQuota_('dream')) return; // [เพิ่มใหม่] โควต้าทำนายฝันเดือนนี้หมด -> ขึ้นป็อปอัปแทน
             currentView_ = 'dream';
             document.getElementById('home-section').classList.add('hidden-element');
             document.getElementById('dream-input-section').classList.remove('hidden-element');
@@ -3804,6 +3970,12 @@
                         document.getElementById('dream-reading-box').classList.remove('hidden-element');
                     } else if (response && response.success) {
                         renderDreamReading_(response);
+                    } else if (response && response.quotaExceeded) {
+                        // [เพิ่มใหม่] โควต้าทำนายฝันของเดือนนี้หมด (และไม่มีเครดิตสะสม) -> ปิดป็อปอัปผลฝัน แล้วขึ้นป็อปอัปแจ้งโควต้า
+                        document.getElementById('dreamResultModal').style.display = 'none';
+                        resetDreamResultView_();
+                        refreshQuotaState_();
+                        showQuotaExhaustedModal_(response.menu || 'dream');
                     } else if (response && response.blocked) {
                         const days = (response.daysRemaining && response.daysRemaining > 0) ? response.daysRemaining : 0;
                         showDreamError_('🚫 ขออภัยอย่างสูง คุณลูกดวงถูกระงับการออกคำทำนายเป็นเวลา ' + days + ' วัน', false);
@@ -4116,25 +4288,40 @@
                 });
         }
 
-        // บันทึกการจุดธูป 1 ครั้งตอนกดปุ่ม "จุดธูป" แล้วอัปเดตตัวเลขทันทีจากยอดล่าสุดที่เซิร์ฟเวอร์ส่งกลับมา
-        // (ทำเบื้องหลังเงียบๆ ถ้าล้มเหลวจะไม่แจ้งเตือนและไม่กระทบการจุดธูปของลูกดวง)
-        function logIncenseLit_(retriesLeft) {
-            if (typeof retriesLeft !== 'number') retriesLeft = 1;
+        // [ปรับปรุง] กดปุ่ม "จุดธูป": ให้เซิร์ฟเวอร์ตรวจ/ตัดโควต้าจุดธูปของเดือนนี้ (ฟรี 5 ครั้ง/เดือน แล้วหักเครดิตสะสม) และบันทึกสถิติ 1 ครั้ง
+        // ก่อนเริ่มจุดจริง ถ้าโควต้าหมดจะขึ้นป็อปอัปแทน ถ้าเซิร์ฟเวอร์ขัดข้องชั่วคราวจะไม่ขวางการจุดธูปของลูกดวง
+        let incLightPending_ = false;
+
+        function requestIncenseLight_() {
+            incLightPending_ = true;
+            const btn = document.getElementById('incLightBtn');
+            if (btn) { btn.disabled = true; btn.innerText = '⏳ กำลังเตรียมธูป...'; }
             const seq = ++incStatsSeq_;
+
             callApi('logIncense', [getUserId()], 15000)
                 .then(function(res) {
-                    if (seq !== incStatsSeq_) return;
-                    if (res && typeof res.count === 'number' && res.count > 0) setIncenseStatsText_(res.count);
+                    incLightPending_ = false;
+                    if (currentView_ !== 'incense') return; // ลูกดวงกดย้อนกลับไปแล้ว
+                    if (res && res.quotaExceeded) {
+                        if (btn) { btn.disabled = false; btn.innerText = '🔥 จุดธูป'; }
+                        refreshQuotaState_();
+                        showQuotaExhaustedModal_(res.menu || 'incense');
+                        return;
+                    }
+                    if (seq === incStatsSeq_ && res && typeof res.count === 'number' && res.count > 0) setIncenseStatsText_(res.count);
+                    refreshQuotaState_();
+                    startIncenseBurn_();
                 })
                 .catch(function() {
-                    if (retriesLeft > 0) {
-                        setTimeout(function () { logIncenseLit_(retriesLeft - 1); }, 1500);
-                    }
+                    incLightPending_ = false;
+                    if (currentView_ !== 'incense') return;
+                    startIncenseBurn_();
                 });
         }
 
         // เข้าหน้าจุดธูป (กดปุ่มที่หน้าแรก)
         function openIncenseReading() {
+            if (guardMenuQuota_('incense')) return; // [เพิ่มใหม่] โควต้าจุดธูปเดือนนี้หมด -> ขึ้นป็อปอัปแทน
             currentView_ = 'incense';
             document.getElementById('home-section').classList.add('hidden-element');
             document.getElementById('incense-section').classList.remove('hidden-element');
@@ -4306,8 +4493,18 @@
             }
         }
 
-        // กดปุ่ม "จุดธูป"
+        // กดปุ่ม "จุดธูป" -> ตรวจโควต้าที่เซิร์ฟเวอร์ก่อน (requestIncenseLight_) แล้วจึงเริ่มจุดจริง (startIncenseBurn_)
         function lightIncense() {
+            if (incState_ === 'burning' || incLightPending_) return;
+            if (isMenuQuotaExhausted_('incense')) {
+                showQuotaExhaustedModal_('incense');
+                return;
+            }
+            requestIncenseLight_();
+        }
+
+        // เริ่มจุดธูปจริง (โค้ดเดิมของ lightIncense ไม่มีการเปลี่ยนแปลง ยกเว้นย้ายการนับสถิติไปทำใน requestIncenseLight_)
+        function startIncenseBurn_() {
             if (incState_ === 'burning') return;
             resetIncenseState_();
             if (!incLayout_(true)) return;
@@ -4320,7 +4517,6 @@
             btn.disabled = true;
             btn.innerText = '🔥 ธูปกำลังไหม้...';
             incRaf_ = requestAnimationFrame(incLoop_);
-            logIncenseLit_(); // [เพิ่มใหม่] นับสถิติจุดธูป +1
         }
 
         // แถวของรูปแผ่นที่รอยไหม้ลามมาถึง ณ เวลา t
