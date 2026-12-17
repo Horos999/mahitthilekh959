@@ -2145,6 +2145,12 @@
                     // [ปรับปรุง] แสดง "เครดิตเดือนนี้คงเหลือ" แบบรวมทั้งหมด (เครดิตที่ซื้อไว้ + โควต้าฟรีของเดือนนี้ที่ยังเหลือ)
                     // ไม่ใช่แค่เครดิตที่ซื้อไว้อย่างเดียวเหมือนเดิม
                     applyQuotaStatus_(res); // [เพิ่มใหม่] เก็บสถานะโควต้ารายเมนูไว้ใช้ตัดสินใจขึ้นป็อปอัปตอนกดเมนู
+                    if (!res || !res.quota) {
+                        // เซิร์ฟเวอร์ (Apps Script) ยังเป็นโค้ดเวอร์ชันเก่า ไม่มีระบบโควต้ารายเมนู จึงไม่แสดงตัวเลขเก่าให้เข้าใจผิด
+                        console.warn('getUserCreditStatus: ไม่พบข้อมูล quota — ยังไม่ได้ Deploy Code.gs เวอร์ชันใหม่ หรือ API_URL ชี้ไปที่ Deployment เก่า');
+                        setText('⚠️ ระบบหลังบ้านยังไม่อัปเดต (ต้อง Deploy Code.gs เวอร์ชันใหม่)');
+                        return;
+                    }
                     const totals = (res && res.quota && res.quota.total) ? res.quota.total : null;
                     const fallbackTotal = (res && typeof res.totalCreditBalance === 'number') ? res.totalCreditBalance : 0;
                     const cardBalance = (totals && typeof totals.card === 'number') ? totals.card : fallbackTotal;
